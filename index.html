@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AEAS 原创练习 · 7–9 年级</title>
+<style>
+:root{--bg:#0f1226;--card:#1b1f3b;--card2:#242a52;--ink:#f3f4ff;--mute:#a9addb;--acc:#ffcc33;--good:#2ee59d;--bad:#ff5c7a;--pur:#7c5cff;--blue:#3ec5ff;--warn:#ffb648}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:16px 14px 80px}
+button{font-family:inherit;cursor:pointer}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.iconbtn{width:40px;height:40px;border-radius:50%;border:none;background:var(--card);color:var(--ink);font-size:18px;flex:none}
+.bar{flex:1;height:8px;background:var(--card2);border-radius:8px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .3s}
+.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px}
+h1{font-size:22px;margin:6px 0 4px}
+h2{font-size:18px;margin:0 0 8px}
+.sub{color:var(--mute);font-size:13px}
+.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(255,204,51,.15);color:var(--acc);margin-bottom:8px}
+.sec{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:var(--card);color:var(--ink);border-radius:16px;padding:14px;margin-bottom:10px}
+.sec .em{font-size:26px;width:40px;text-align:center}
+.sec .t{font-weight:700}
+.sec .d{font-size:12px;color:var(--mute)}
+.sec .best{margin-left:auto;font-size:12px;color:var(--good);white-space:nowrap}
+.q{font-size:17px;font-weight:700;margin:6px 0}
+.qzh{color:var(--mute);font-size:13px;margin-bottom:10px}
+.opt{display:block;width:100%;text-align:left;border:2px solid var(--card2);background:var(--card2);color:var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:15px}
+.opt:hover{border-color:var(--pur)}
+.opt.ok{border-color:var(--good);background:rgba(46,229,157,.12)}
+.opt.no{border-color:var(--bad);background:rgba(255,92,122,.12)}
+.opt:disabled{cursor:default}
+.big{display:block;width:100%;border:none;border-radius:14px;padding:13px;font-size:16px;font-weight:700;background:var(--acc);color:#1a1a1a;margin-top:12px}
+.big.sec2{background:var(--card2);color:var(--ink)}
+.ghost{border:1.5px dashed #4a4f8a;background:transparent;color:var(--ink);border-radius:12px;padding:7px 12px;font-size:13px;margin:4px 6px 4px 0}
+.fb{border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14px}
+.fb.ok{background:rgba(46,229,157,.12);border:1.5px solid var(--good)}
+.fb.no{background:rgba(255,92,122,.12);border:1.5px solid var(--bad)}
+.fb.warn{background:rgba(255,182,72,.12);border:1.5px solid var(--warn)}
+.fb.info{background:var(--card2);border:1.5px solid #3a4080}
+.fb b{display:block;margin-bottom:4px}
+.fb p{margin:4px 0}
+.passage{background:#151937;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.75;max-height:280px;overflow:auto;margin-bottom:10px;border:1px solid #2b3163}
+.passage p{margin:0 0 10px}
+input[type=text]{width:100%;font-size:17px;padding:12px 14px;border-radius:14px;border:2px solid var(--card2);background:#151937;color:var(--ink);font-family:inherit}
+input[type=text]:focus,textarea:focus{outline:none;border-color:var(--pur)}
+textarea{width:100%;min-height:260px;font-size:15px;line-height:1.7;padding:12px 14px;border-radius:14px;border:2px solid var(--card2);background:#151937;color:var(--ink);font-family:inherit;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acc)}
+.wc{font-size:13px;color:var(--mute)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+@media(max-width:620px){.cmp{grid-template-columns:1fr}}
+.cmp .col{background:#151937;border-radius:14px;padding:12px;font-size:14px;white-space:pre-wrap;border:1px solid #2b3163}
+.cmp .col h3{margin:0 0 6px;font-size:14px;color:var(--acc)}
+.chk li{list-style:none;margin:6px 0}
+.chk{padding:0;margin:8px 0}
+.chk label{display:flex;gap:8px;align-items:flex-start;font-size:14px}
+.auto li{margin:4px 0;font-size:14px}
+.rec{display:flex;gap:10px;align-items:center;margin:10px 0}
+.recbtn{width:64px;height:64px;border-radius:50%;border:none;background:var(--bad);color:#fff;font-size:24px}
+.recbtn.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,92,122,.25)}}
+audio{width:100%;margin-top:6px}
+.score{font-size:40px;font-weight:800;color:var(--acc);margin:6px 0}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin:10px 0}
+.grid3 div{height:56px;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:26px}
+.seq{font-size:30px;letter-spacing:10px;text-align:center;margin:10px 0}
+a{color:var(--blue)}
+.wronglist li{margin:6px 0;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+// ====== 题库：全部为原创练习题，不是 AEAS 官方真题 ======
+const SECTIONS = [
+ {id:'vocab', em:'📚', name:'词汇 Vocabulary', desc:'12 题 · 选词、近义、词形', eng:true},
+ {id:'spell', em:'✍️', name:'拼写 Spelling', desc:'10 题 · 英式拼写，可点喇叭听读音', eng:true},
+ {id:'read', em:'📖', name:'阅读 Reading', desc:'2 篇文章 · 11 题', eng:true},
+ {id:'listen', em:'🎧', name:'听力 Listening', desc:'2 段录音 · 9 题，用浏览器朗读', eng:true},
+ {id:'write', em:'📝', name:'写作 Writing', desc:'3 个题目 · 计时 30 分钟 · 和范文对比'},
+ {id:'speak', em:'🎤', name:'口语 Speaking', desc:'6 个问题 · 手机录音回放 · 参考回答'},
+ {id:'math', em:'🔢', name:'数学推理 Maths', desc:'12 题 · 不用计算器 · 认熟英文数学词'},
+ {id:'nv', em:'🧩', name:'非语言 Non-verbal', desc:'8 题 · 了解题型就够了'}
+];
+
+const PASSAGES = {
+ garden:`<p>Two years ago, the courtyard behind Hillview Library was a forgotten space. Weeds grew between the cracked paving stones, and the only visitors were a few pigeons looking for crumbs.</p><p>Then a group of Year 8 students had an idea. They asked the librarian, Ms Patel, whether they could turn the courtyard into a reading garden. Ms Patel liked the plan, but she warned them that the library had no money for it.</p><p>The students did not give up. They wrote letters to local businesses, held a cake stall every Friday for a whole term, and asked parents to donate old pots and seedlings. A hardware shop gave them soil and two wooden benches. By the end of the year, they had raised more than $1,200.</p><p>The work itself was harder than they expected. Some plants died in the summer heat, and the students had to learn which native plants could survive with little water. They replaced the roses with kangaroo paw and grevillea, which also attracted birds and bees.</p><p>Today, the reading garden is one of the busiest spots in the library. Younger children listen to stories in the shade, and older students study there after school. A small sign near the gate says: "Grown by students, for everyone."</p>`,
+ bird:`<p>Every year, millions of short-tailed shearwaters make one of the longest journeys of any animal. These seabirds nest in burrows on islands off southern Australia, especially around Tasmania. When the southern winter approaches, they fly north across the Pacific Ocean to feed in the cold waters near Alaska, a trip of about 15,000 kilometres each way.</p><p>Why travel so far? The main reason is food. In the northern summer, the seas near Alaska are full of krill and small fish. By following the seasons, the birds always live where food is easiest to find.</p><p>Scientists are still studying how shearwaters find their way. Some believe the birds use the position of the sun, while others think they can sense the Earth's magnetic field. What is certain is that many shearwaters return to the very same burrow each spring, often with the same partner.</p><p>The journey is not without danger. Storms, fishing nets and plastic rubbish in the ocean all threaten the birds. This is why some communities in Tasmania now organise beach clean-ups before the shearwaters arrive.</p>`
+};
+
+const SCRIPTS = {
+ announce:[["Good morning, everyone. This is Mr Lee with today's announcements. First, the Year 7 science excursion to the museum has been moved from Thursday to Friday because of the weather forecast. Please bring your signed permission slip to the office by Wednesday afternoon. The bus will leave at eight forty-five, so don't be late. Second, the library will close early today, at two thirty, for a staff meeting. Finally, congratulations to our under-thirteen soccer team, who won their match against Riverside High, three goals to one.",1]],
+ chat:[["Hi Tom, have you finished the history project yet?",1.25],["Not yet. I've written the introduction, but I still need to find pictures for the poster.",0.85],["You could try the State Library website. They have lots of old photos you can use for school.",1.25],["Good idea. When is it due again? Next Monday?",0.85],["No, it's due this Friday. Ms Grant changed the date yesterday.",1.25],["Oh no, I missed that. I'd better start tonight.",0.85],["If you like, we can work in the library together tomorrow at lunch.",1.25],["That would be great. Thanks, Amy.",0.85]]
+};
+const SCRIPT_TEXT = {
+ announce:"Mr Lee: "+SCRIPTS.announce[0][0],
+ chat:SCRIPTS.chat.map((l,i)=>(i%2?'Tom: ':'Amy: ')+l[0]).join('\n')
+};
+
+const Q = {
+ vocab:[
+  {t:'mc',q:'The students were asked to <u>predict</u> what would happen next in the story.',zh:'下划线词的意思最接近：',o:['guess in advance','remember','explain','copy'],a:0,ex:'predict = 预测，事先猜测。pre-（之前）+ dict（说）。',en:'"Predict" means to say what will happen before it happens.'},
+  {t:'mc',q:'The old bridge was <u>fragile</u>, so only one person could cross at a time.',zh:'下划线词的意思最接近：',o:['strong','easily broken','long','famous'],a:1,ex:'fragile = 易碎的、脆弱的。后半句"一次只能过一个人"是线索。',en:'The clue is "only one person could cross at a time".'},
+  {t:'mc',q:'Mia was so ______ after the long hike that she fell asleep on the bus.',zh:'选出最合适的词：',o:['exhausted','excited','curious','generous'],a:0,ex:'exhausted = 筋疲力尽。徒步之后在车上睡着，说明很累。',en:'After a long hike she fell asleep, so she was very tired.'},
+  {t:'mc',q:'The teacher gave a <u>brief</u> explanation before the test.',zh:'下划线词的意思最接近：',o:['long','short','confusing','funny'],a:1,ex:'brief = 简短的。',en:'"Brief" means short.'},
+  {t:'mc',q:'Which word is the OPPOSITE of <u>ancient</u>?',zh:'哪个词是 ancient 的反义词？',o:['old','modern','huge','quiet'],a:1,ex:'ancient = 古老的，反义词是 modern（现代的）。注意题目问的是 OPPOSITE（相反）。',en:'Ancient means very old; the opposite is modern.'},
+  {t:'mc',q:'Our team was <u>reluctant</u> to play in the heavy rain.',zh:'下划线词的意思最接近：',o:['eager','unwilling','proud','lucky'],a:1,ex:'reluctant = 不情愿的。eager（渴望的）正好相反，是常见干扰项。',en:'"Reluctant" means not wanting to do something.'},
+  {t:'mc',q:'Please ______ your bag under your desk so no one trips over it.',zh:'选出正确的词形：',o:['place','placement','placing','placed'],a:0,ex:'Please 后面接动词原形，所以选 place。这类题考的是词形变化。',en:'After "Please" we use the base form of the verb.'},
+  {t:'mc',q:'The scientist made an important ______ about how bees communicate.',zh:'选出正确的词形：',o:['discover','discovery','discovered','discovering'],a:1,ex:'an important 后面需要名词，discovery（发现）是 discover 的名词形式。',en:'"An important ___" needs a noun: discovery.'},
+  {t:'mc',q:'The town was <u>deserted</u> at midnight.',zh:'下划线词的意思最接近：',o:['crowded','empty','noisy','bright'],a:1,ex:'deserted = 空无一人的。别和 desert（沙漠）、dessert（甜点）搞混。',en:'"Deserted" means empty, with no people.'},
+  {t:'mc',q:'She spoke <u>confidently</u> in front of the whole school.',zh:'下划线词的意思最接近：',o:['nervously','with certainty','quietly','quickly'],a:1,ex:'confidently = 自信地。-ly 结尾是副词，描述"怎么说"。',en:'"Confidently" means in a sure, certain way.'},
+  {t:'mc',q:'If you don\'t understand a word, try to ______ its meaning from the sentence.',zh:'选出正确的词：',o:['guess','guest','guessed','guessing'],a:0,ex:'try to 后面接动词原形 guess。guest（客人）是拼写相近的干扰项。',en:'"Try to" is followed by the base verb: guess.'},
+  {t:'mc',q:'The heavy rain had a serious <u>impact</u> on the farm.',zh:'下划线词的意思最接近：',o:['effect','price','plan','smell'],a:0,ex:'impact = 影响、冲击，和 effect 意思接近。',en:'"Impact" means effect.'}
+ ],
+ spell:[
+  {t:'spell',s:'My favourite ______ is blue.',zh:'颜色',a:'colour',alt:['color']},
+  {t:'spell',s:'We met at the shopping ______ in the city.',zh:'中心',a:'centre',alt:['center']},
+  {t:'spell',s:'Our class will ______ a bake sale next week.',zh:'组织',a:'organise',alt:['organize']},
+  {t:'spell',s:'It is ______ to wear a hat in the Australian summer.',zh:'必要的',a:'necessary'},
+  {t:'spell',s:'Please ______ the red pencils from the blue ones.',zh:'分开',a:'separate'},
+  {t:'spell',s:'My birthday is in ______.',zh:'二月',a:'February'},
+  {t:'spell',s:'I ______ that you can do it.',zh:'相信',a:'believe'},
+  {t:'spell',s:'We ______ to Melbourne by train last year.',zh:'旅行（过去式）',a:'travelled',alt:['traveled']},
+  {t:'spell',s:'Our ______ is very friendly; she lives next door.',zh:'邻居',a:'neighbour',alt:['neighbor']},
+  {t:'spell',s:'I didn\'t ______ how late it was.',zh:'意识到',a:'realise',alt:['realize']}
+ ],
+ read:[
+  {t:'mc',p:'garden',q:'What is the passage mainly about?',zh:'这篇文章主要讲什么？（主旨题）',o:['How pigeons live in the city','How a group of students created a reading garden','Why libraries need more money','How to grow roses in summer'],a:1,ex:'主旨题要看全文。每一段都在讲学生把院子改造成阅读花园的过程。',en:'Every paragraph is about the students building the reading garden.'},
+  {t:'mc',p:'garden',q:'Why did Ms Patel warn the students?',zh:'Patel 老师为什么提醒学生？（细节题）',o:['The courtyard was dangerous.','The library could not pay for the project.','The plants would die.','The students were too young.'],a:1,ex:'第二段原文：the library had no money for it。',en:'Paragraph 2: "the library had no money for it".'},
+  {t:'mc',p:'garden',q:'Which of these did the students NOT do to get money or materials?',zh:'下面哪件事学生没有做？（注意 NOT）',o:['Write letters to local businesses','Hold a cake stall','Sell old library books','Ask parents for pots and seedlings'],a:2,ex:'第三段列了写信、卖蛋糕、请家长捐花盆和幼苗，没有卖图书馆的书。NOT 题最容易看漏，读题时圈出来。',en:'Selling library books is not mentioned.'},
+  {t:'mc',p:'garden',q:'Why did the students choose kangaroo paw and grevillea?',zh:'学生为什么换种这两种植物？',o:['They were cheaper than roses.','They could survive with little water.','They were Ms Patel\'s favourites.','They grew faster than other plants.'],a:1,ex:'第四段：learn which native plants could survive with little water。',en:'They are native plants that survive with little water.'},
+  {t:'mc',p:'garden',q:'In paragraph 1, the word "forgotten" suggests the courtyard was…',zh:'第一段 forgotten 暗示院子……（词义推断）',o:['very popular','not used or cared for','newly built','always locked'],a:1,ex:'后面写杂草丛生、只有鸽子来，说明没人用、没人管。',en:'Weeds and only pigeons show nobody used or cared for it.'},
+  {t:'mc',p:'garden',q:'What does the sign "Grown by students, for everyone" show?',zh:'牌子上的话说明了什么？（推断题）',o:['Only students may use the garden.','The students are proud and want to share it.','The library owns the garden.','The garden needs more volunteers.'],a:1,ex:'"学生种的，给所有人"，体现自豪和分享。A 和原文 for everyone 正好相反。',en:'"For everyone" shows they want to share what they made.'},
+  {t:'mc',p:'bird',q:'Where do short-tailed shearwaters build their nests?',zh:'这种鸟在哪里筑巢？',o:['Near Alaska','On islands off southern Australia','In the open ocean','In the mountains'],a:1,ex:'第一段：nest in burrows on islands off southern Australia。阿拉斯加是它们去觅食的地方。',en:'They nest on islands off southern Australia; Alaska is where they feed.'},
+  {t:'mc',p:'bird',q:'According to the passage, what is the MAIN reason they fly north?',zh:'根据文章，它们北飞的主要原因是？',o:['To escape predators','To find food','To find a partner','To avoid storms'],a:1,ex:'第二段第一句就给了答案：The main reason is food。',en:'"The main reason is food."'},
+  {t:'mc',p:'bird',q:'Which statement is the writer CERTAIN about?',zh:'作者对哪一点是确定的？',o:['The birds use the sun to find their way.','The birds can sense the Earth\'s magnetic field.','Many birds return to the same burrow.','All birds keep the same partner for life.'],a:2,ex:'Some believe… others think… 表示不确定；What is certain is that… 后面才是确定的内容。D 把 often 偷换成了 all。',en:'"What is certain is that many shearwaters return to the very same burrow."'},
+  {t:'mc',p:'bird',q:'The word "threaten" in the last paragraph is closest in meaning to…',zh:'最后一段 threaten 的意思最接近：',o:['put in danger','feed','guide','protect'],a:0,ex:'threaten = 威胁、使处于危险中。前面列的是风暴、渔网、塑料垃圾。',en:'Storms, nets and plastic put the birds in danger.'},
+  {t:'mc',p:'bird',q:'Why do some communities in Tasmania organise beach clean-ups?',zh:'塔斯马尼亚一些社区为什么组织清理海滩？',o:['To attract tourists','To reduce dangers to the birds','To find more burrows','To count the birds'],a:1,ex:'This is why 指向上一句：塑料垃圾威胁鸟类。',en:'"This is why" links back to rubbish threatening the birds.'}
+ ],
+ listen:[
+  {t:'mc',s:'announce',q:'On which day is the science excursion now?',zh:'科学课外出现在改到哪天？',o:['Wednesday','Thursday','Friday','Monday'],a:2,ex:'moved from Thursday to Friday。原来周四，改到周五。周三是交回执的截止日。',en:'Moved from Thursday to Friday.'},
+  {t:'mc',s:'announce',q:'Why was the excursion moved?',zh:'为什么改期？',o:['The bus broke down','The weather forecast','The museum was closed','A staff meeting'],a:1,ex:'because of the weather forecast。staff meeting 是图书馆提前关门的原因。',en:'Because of the weather forecast.'},
+  {t:'mc',s:'announce',q:'What time will the bus leave?',zh:'大巴几点出发？',o:['8:15','8:40','8:45','9:45'],a:2,ex:'eight forty-five = 8:45。听数字时边听边记下来。',en:'Eight forty-five.'},
+  {t:'mc',s:'announce',q:'What time will the library close today?',zh:'图书馆今天几点关门？',o:['2:00','2:30','3:00','3:30'],a:1,ex:'at two thirty = 2:30。',en:'Two thirty.'},
+  {t:'mc',s:'announce',q:'What was the result of the soccer match?',zh:'足球比赛结果是？',o:['They lost 1–3','They drew 2–2','They won 3–1','They won 3–0'],a:2,ex:'won… three goals to one，3 比 1 赢了。',en:'Won three goals to one.'},
+  {t:'mc',s:'chat',q:'What part of the project has Tom finished?',zh:'Tom 完成了项目的哪部分？',o:['The pictures','The introduction','The poster','Nothing at all'],a:1,ex:'I\'ve written the introduction。图片还没找。',en:'He has written the introduction.'},
+  {t:'mc',s:'chat',q:'Where does Amy suggest Tom look for pictures?',zh:'Amy 建议去哪里找图片？',o:['The school library','The State Library website','A history book','His teacher'],a:1,ex:'You could try the State Library website。',en:'The State Library website.'},
+  {t:'mc',s:'chat',q:'When is the project due?',zh:'项目什么时候交？',o:['Next Monday','Tomorrow','This Friday','Tonight'],a:2,ex:'Tom 以为是下周一，Amy 纠正说是这周五。听力里"先说错、再纠正"的地方最爱出题。',en:'Tom thought Monday, but Amy says this Friday.'},
+  {t:'mc',s:'chat',q:'What will they do tomorrow?',zh:'他们明天要做什么？',o:['Go to the State Library','Work together in the library at lunch','Meet Ms Grant','Start the project at night'],a:1,ex:'we can work in the library together tomorrow at lunch。',en:'Work together in the library at lunch.'}
+ ],
+ write:[
+  {t:'write',id:'w1',type:'记叙文 Narrative',p:'Write about a day when something did not go as planned.',pzh:'写一天计划被打乱的经历。',plan:['开头：时间、地点、和谁','经过：按时间顺序，加感官细节','转折：出了什么意外','结尾：结果和你的感受或收获'],
+   model:"Last summer, my family planned a picnic at the beach. We packed sandwiches, cold drinks and a big blue umbrella, and we left home early in the morning.\n\nWhen we arrived, the sky was bright and the sand was warm. My little cousin and I ran straight to the water while my parents set up the umbrella.\n\nSuddenly, dark clouds rolled in and heavy rain began to fall. Within minutes, our sandwiches were soaked and the umbrella blew away. We all ran back to the car, laughing and shivering at the same time. My dad tried to catch the umbrella, but it was already rolling across the sand.\n\nWe ended up eating hot noodles at a small café near the beach. It was not the day we had planned, but it became one of my favourite memories. Now I know that the best moments are sometimes the ones you do not expect."},
+  {t:'write',id:'w2',type:'观点文 Opinion',p:'Should students have homework every day? Give your opinion and reasons.',pzh:'学生应该每天都有作业吗？给出观点和理由。',plan:['开头：重述题目，给出观点','理由一 + 例子','理由二 + 例子','另一面：承认对方有道理，再说为什么坚持','结尾：换个说法重申观点'],
+   model:"Some people believe students should have homework every day. In my opinion, a small amount of daily homework is helpful, but too much can do more harm than good.\n\nFirstly, short homework tasks help students remember what they learn in class. For example, practising ten maths questions at night makes the next lesson much easier.\n\nSecondly, homework teaches responsibility. Students learn to plan their time and finish tasks without a teacher watching them. These are skills they will need in high school and beyond.\n\nHowever, students also need time to rest, play sport and spend time with their families. If homework takes three hours every night, children may feel tired and stressed.\n\nOverall, I think daily homework is a good idea as long as it is short and meaningful. Schools should give enough homework to support learning, not so much that it takes over students' lives."},
+  {t:'write',id:'w3',type:'描写 Description',p:'Describe a place that is special to you.',pzh:'描写一个对你来说特别的地方。',plan:['开头：这是什么地方，为什么特别','看到什么：一两个具体的画面','听到、闻到什么：用上感官','你在那里做什么、有什么感受','结尾：这个地方对你意味着什么'],
+   model:"There is a small park at the end of my street, and it is my favourite place in the world.\n\nIn the middle of the park stands an old fig tree. Its branches spread out like a giant umbrella, and its roots twist across the grass like sleeping snakes. On hot afternoons, the shade under the tree is always cool.\n\nIn the morning, the park is quiet. I can hear magpies singing and smell the fresh, wet grass. In the evening, it becomes lively. Children chase each other around the playground, and dogs bark happily as their owners throw balls.\n\nI often sit on the wooden bench under the fig tree to read or simply think. Whenever I feel stressed about school, a few minutes there helps me feel calm again.\n\nTo other people, it may be an ordinary park. To me, it is a place where I can always be myself."}
+ ],
+ speak:[
+  {t:'speak',q:'Tell me about yourself.',zh:'介绍一下你自己。',tip:'名字和年龄 → 住在哪、和谁住 → 一个爱好 → 一个小特点',model:'My name is Leo and I\'m twelve years old. I live with my parents and my younger sister. I love playing basketball, and I usually practise with my friends after school. People say I\'m a bit quiet at first, but once I get to know someone, I talk a lot!'},
+  {t:'speak',q:'What is your favourite subject? Why?',zh:'你最喜欢哪门课？为什么？',tip:'答案 → 理由 → 例子',model:'My favourite subject is science. I like it because we can do experiments and find out how things work. Last term, we made a small volcano with baking soda and vinegar, and the whole class was excited when it erupted.'},
+  {t:'speak',q:'What do you like to do on weekends?',zh:'你周末喜欢做什么？',tip:'答案 → 和谁、在哪 → 为什么喜欢',model:'On weekends, I usually go swimming with my dad on Saturday morning. In the afternoon, I like reading comics or drawing. I enjoy weekends because I can choose what to do, and I don\'t have to rush.'},
+  {t:'speak',q:'Why do you want to study in Australia?',zh:'你为什么想去澳洲读书？',tip:'答案 → 你期待什么 → 你有点担心什么（说真话更自然）',model:'My family is moving to Australia, so I will study there. I\'m excited because I heard that students do lots of projects and outdoor activities. I\'m a little nervous about speaking English all day, but I think it will help me improve quickly.'},
+  {t:'speak',q:'Tell me about a special day you remember.',zh:'讲一个你记得的特别的日子。',tip:'什么时候、在哪 → 发生了什么 → 你的感受',model:'I remember the day I won a drawing competition at my school. I drew my grandmother\'s garden, with all her flowers and her old cat. When the teacher called my name, I couldn\'t believe it. My grandmother kept the certificate on her fridge for a whole year.'},
+  {t:'speak',q:'Do you think students should be allowed to use phones at school?',zh:'你觉得学生在学校可以用手机吗？',tip:'观点 → 理由 → 承认另一面 → 重申',model:'I think students should not use phones during lessons, because phones are very distracting. For example, if someone gets a message, they stop listening to the teacher. However, phones can be useful in an emergency, so maybe students could keep them in their bags and only use them after school.'}
+ ],
+ math:[
+  {t:'num',q:'What is the <b>sum</b> of 245 and 378?',zh:'245 和 378 的和是多少？（sum = 和）',a:623,ex:'245 + 378 = 623。sum 是"和"，用加法。',en:'Sum means add: 245 + 378 = 623.'},
+  {t:'mc',q:'A rectangle is 8 cm long and 5 cm wide. What is its <b>perimeter</b>?',zh:'长方形长 8 厘米、宽 5 厘米，周长是多少？',o:['13 cm','26 cm','40 cm','80 cm'],a:1,ex:'perimeter = 周长 = (8 + 5) × 2 = 26 cm。40 是面积（area）的数字，是常见陷阱。',en:'Perimeter = (8 + 5) × 2 = 26 cm. 40 would be the area.'},
+  {t:'mc',q:'Which of these is a <b>prime number</b>?',zh:'下面哪个是质数？',o:['21','27','29','33'],a:2,ex:'质数只能被 1 和它自己整除。21 = 3×7，27 = 3×9，33 = 3×11，只有 29 是质数。',en:'29 can only be divided by 1 and 29.'},
+  {t:'num',q:'What is the <b>remainder</b> when 47 is divided by 6?',zh:'47 除以 6 的余数是多少？',a:5,ex:'6 × 7 = 42，47 − 42 = 5。remainder = 余数。',en:'6 × 7 = 42, and 47 − 42 = 5.'},
+  {t:'num',q:'Tom has 3 times as many stickers as Lily. Together they have 48 stickers. How many stickers does Lily have?',zh:'Tom 的贴纸是 Lily 的 3 倍，两人一共 48 张，Lily 有几张？',a:12,ex:'把 Lily 看成 1 份，Tom 是 3 份，一共 4 份。48 ÷ 4 = 12。',en:'Lily = 1 part, Tom = 3 parts, 4 parts = 48, so 1 part = 12.'},
+  {t:'mc',q:'A shirt costs $40. It is on sale for <b>25% off</b>. What is the sale price?',zh:'衬衫 40 澳元，打 75 折（减 25%），现价多少？',o:['$10','$15','$30','$35'],a:2,ex:'25% off 是"减掉 25%"，不是"卖 25%"。40 × 25% = 10，40 − 10 = 30。选 $10 的是把减掉的钱当成了现价。',en:'25% of $40 is $10, so the sale price is $40 − $10 = $30.'},
+  {t:'num',q:'What is the next number in the <b>sequence</b>? &nbsp; 2, 5, 11, 23, ___',zh:'找规律，下一个数是多少？',a:47,ex:'规律是"乘 2 再加 1"：2→5→11→23→47。',en:'Each number is doubled, then add 1: 23 × 2 + 1 = 47.'},
+  {t:'mc',q:'What is the <b>average (mean)</b> of 4, 7, 9 and 12?',zh:'4、7、9、12 的平均数是多少？',o:['7','8','9','32'],a:1,ex:'(4 + 7 + 9 + 12) ÷ 4 = 32 ÷ 4 = 8。32 是总和，忘了除以个数的会选它。',en:'Add them (32) and divide by 4 = 8.'},
+  {t:'mc',q:'Which <b>fraction</b> is the largest?',zh:'哪个分数最大？',o:['3/5','2/3','5/8','7/12'],a:1,ex:'化成小数：0.6、0.667、0.625、0.583。2/3 最大。不能用计算器，可以通分到 120 来比。',en:'2/3 ≈ 0.667 is the largest.'},
+  {t:'mc',q:'A bus leaves at 9:45 am. The trip takes 1 hour 35 minutes. What time does it arrive?',zh:'大巴 9:45 出发，开 1 小时 35 分钟，几点到？',o:['10:20 am','11:10 am','11:20 am','11:30 am'],a:2,ex:'9:45 + 1 小时 = 10:45，再加 35 分钟 = 11:20。',en:'9:45 + 1 h = 10:45, + 35 min = 11:20.'},
+  {t:'num',q:'Each bus holds 40 students. What is the <b>least</b> number of buses needed for 130 students?',zh:'每辆车坐 40 人，130 个学生至少要几辆车？',a:4,ex:'130 ÷ 40 = 3 余 10，剩下的 10 人也要坐车，所以至少 4 辆。the least / at least 提醒你答案要往上取整。',en:'3 buses only carry 120, so you need 4.'},
+  {t:'num',q:'Mia read 27 books and Sam read 19 books. <b>How many more</b> books did Mia read?',zh:'Mia 读了 27 本，Sam 读了 19 本，Mia 比 Sam 多读了几本？',a:8,ex:'how many more = 多多少，用减法：27 − 19 = 8。',en:'"How many more" means subtract: 27 − 19 = 8.'}
+ ],
+ nv:[
+  {t:'mc',seq:'▲ ■ ● ▲ ■ ● ▲ ?',q:'What comes next?',zh:'下一个是什么？',o:['▲','■','●','◆'],a:1,ex:'三个一组循环：▲ ■ ●。▲ 后面是 ■。',en:'The pattern repeats ▲ ■ ●.'},
+  {t:'mc',seq:'↑ → ↓ ← ↑ → ?',q:'What comes next?',zh:'下一个是什么？',o:['↑','→','↓','←'],a:2,ex:'箭头每次顺时针转 90°：上、右、下、左。',en:'The arrow turns 90° clockwise each time.'},
+  {t:'mc',seq:'★ &nbsp; ★★ &nbsp; ★★★ &nbsp; ?',q:'What comes next?',zh:'下一个是什么？',o:['★★','★★★','★★★★','★★★★★★'],a:2,ex:'每次多一颗星。',en:'One more star each time.'},
+  {t:'mc',grid:['●','■','▲','■','▲','●','▲','●','?'],q:'Which shape completes the grid?',zh:'九宫格缺的是哪个？',o:['●','■','▲','◆'],a:1,ex:'每一行、每一列都恰好有 ● ■ ▲ 各一个。第三行已有 ▲ ●，缺 ■。',en:'Each row and column has one ●, one ■ and one ▲.'},
+  {t:'mc',seq:'◢ ◣ ◤ ?',q:'What comes next?',zh:'下一个是什么？',o:['◢','◣','◥','◤'],a:2,ex:'直角的位置顺时针移动：右下 → 左下 → 左上 → 右上。',en:'The corner moves clockwise around the square.'},
+  {t:'mc',seq:'○ : ● &nbsp; = &nbsp; □ : ?',q:'○ is to ● as □ is to…',zh:'○ 对 ● 等于 □ 对什么？（类比）',o:['○','■','▲','□'],a:1,ex:'空心变实心。□ 变成 ■。',en:'Outline becomes filled: □ becomes ■.'},
+  {t:'mc',seq:'2 &nbsp; 4 &nbsp; 8 &nbsp; 16 &nbsp; ?',q:'What comes next?',zh:'下一个是什么？',o:['18','24','32','64'],a:2,ex:'每次乘 2。非语言测试里也会有这类简单的数字或图形规律。',en:'Each number doubles.'},
+  {t:'mc',q:'Which one is different? &nbsp; A ◐ &nbsp; B ◐ &nbsp; C ◑ &nbsp; D ◐',zh:'哪个和其他不一样？（找不同）',o:['A','B','C','D'],a:2,ex:'C 是右半边黑，其他都是左半边黑。',en:'C is dark on the right; the others are dark on the left.'}
+ ]
+};
+// 给每题编号
+Object.keys(Q).forEach(k=>Q[k].forEach((q,i)=>q.id=q.id||k+(i+1)));
+
+// ====== 存档 ======
+const KEY='aeas-practice-v1';
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.best=S.best||{};S.wrong=S.wrong||{};S.drafts=S.drafts||{};S.done=S.done||{};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+// ====== 朗读 ======
+let voice=null;
+function pickVoice(){const vs=speechSynthesis.getVoices();voice=vs.find(v=>/en[-_]AU/i.test(v.lang))||vs.find(v=>/en[-_]GB/i.test(v.lang))||vs.find(v=>/^en/i.test(v.lang))||null}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}
+function say(lines,rate){
+ if(!('speechSynthesis' in window)){alert('这个浏览器不支持朗读，请换用最新版 Chrome 或 Safari。');return}
+ speechSynthesis.cancel();
+ (typeof lines==='string'?[[lines,1]]:lines).forEach(([t,p])=>{const u=new SpeechSynthesisUtterance(t);if(voice)u.voice=voice;u.lang=voice?voice.lang:'en-AU';u.rate=rate||0.92;u.pitch=p||1;speechSynthesis.speak(u)});
+}
+
+// ====== 工具 ======
+const $=s=>document.querySelector(s);
+const app=$('#app');
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const words=t=>(t.trim().match(/[A-Za-z0-9'’-]+/g)||[]).length;
+let cur=null, timerId=null, rec=null;
+
+function stopAll(){if(timerId){clearInterval(timerId);timerId=null}if('speechSynthesis' in window)speechSynthesis.cancel();if(rec&&rec.state==='recording'){try{rec.stop()}catch(e){}}}
+
+// ====== 首页 ======
+function home(){
+ stopAll();cur=null;
+ const wrongN=Object.keys(S.wrong).length;
+ app.innerHTML=`
+ <div class="card">
+  <span class="tag">原创练习 · 非官方真题</span>
+  <h1>AEAS 全科练习 · 7–9 年级</h1>
+  <div class="sub">配套《孩子出国前的 AEAS 考试：一个陪考妈妈的备考攻略》。选择题点完马上出答案和中英讲解；写作可以和范文对比；口语可以录音回放。进度自动保存在这台设备上。</div>
+ </div>
+ ${SECTIONS.map(s=>{const b=S.best[s.id];const tot=Q[s.id].length;
+   const badge=s.id==='write'||s.id==='speak'?(S.done[s.id]?'✓ 练过':''):(b!=null?`最好 ${b}/${tot}`:'');
+   return `<button class="sec" onclick="start('${s.id}')"><span class="em">${s.em}</span><span><div class="t">${s.name}</div><div class="d">${s.desc}</div></span><span class="best">${badge}</span></button>`}).join('')}
+ ${wrongN?`<button class="sec" onclick="start('wrong')" style="border:1.5px solid var(--bad)"><span class="em">🔁</span><span><div class="t">错题复习</div><div class="d">${wrongN} 道还没做对的题</div></span></button>`:''}
+ <div class="card"><div class="sub">
+  📌 用法建议：先做一遍「词汇、阅读、听力」当摸底，看哪项最弱；写作每周写一篇，和范文对比后重写；口语每天录一个问题。<br><br>
+  ⚠️ 这里的题目全部由本书作者原创，用来练能力，不代表 AEAS 真题的难度和题型。想看真题样式，请买官方练习材料：<a href="https://aeas.com.cn/practice-test-materials" target="_blank">aeas.com.cn/practice-test-materials</a>。分数估算只供参考，不是官方分数。<br><br>
+  🔊 听力和拼写的读音用的是浏览器自带的朗读，电脑或手机上的 Chrome、Safari 都可以。口语录音需要允许使用麦克风。
+ </div>
+ <button class="ghost" onclick="if(confirm('确定清空所有进度和草稿吗？')){localStorage.removeItem(KEY);location.reload()}">清空进度</button></div>`;
+ window.scrollTo(0,0);
+}
+
+// ====== 开始一个科目 ======
+function start(id){
+ stopAll();
+ let list;
+ if(id==='wrong'){list=[];Object.keys(Q).forEach(k=>Q[k].forEach(q=>{if(S.wrong[q.id])list.push(q)}));if(!list.length)return home()}
+ else list=Q[id];
+ cur={id,list,i:0,correct:0,answered:{},wrongs:[]};
+ render();
+}
+
+function header(){
+ const n=cur.list.length,p=Math.round(cur.i/n*100);
+ return `<div class="top"><button class="iconbtn" onclick="home()" title="返回">✕</button><div class="bar"><i style="width:${p}%"></i></div><span class="sub">${cur.i+1}/${n}</span></div>`;
+}
+
+function render(){
+ stopAll();
+ if(cur.i>=cur.list.length)return finish();
+ const q=cur.list[cur.i];
+ let h=header()+'<div class="card">';
+ const secName=(SECTIONS.find(s=>Q[s.id].includes(q))||{}).name||'';
+ h+=`<span class="tag">${cur.id==='wrong'?'🔁 错题复习 · ':''}${secName}</span>`;
+ if(q.t==='mc')h+=mcHTML(q);
+ else if(q.t==='num')h+=numHTML(q);
+ else if(q.t==='spell')h+=spellHTML(q);
+ else if(q.t==='write')h+=writeHTML(q);
+ else if(q.t==='speak')h+=speakHTML(q);
+ h+='</div>';
+ app.innerHTML=h;
+ window.scrollTo(0,0);
+ if(q.t==='write')initWrite(q);
+ if(q.t==='spell'){const el=$('#ans');el&&el.focus()}
+}
+
+function contextHTML(q){
+ let h='';
+ if(q.p)h+=`<div class="passage">${PASSAGES[q.p]}</div>`;
+ if(q.s)h+=`<div class="row" style="margin-bottom:8px"><button class="ghost" onclick="say(SCRIPTS['${q.s}'],0.92)">▶️ 播放录音</button><button class="ghost" onclick="say(SCRIPTS['${q.s}'],0.75)">🐢 慢速</button><button class="ghost" onclick="speechSynthesis.cancel()">⏹ 停</button><button class="ghost" onclick="var t=document.getElementById('tx');t.style.display=t.style.display==='none'?'block':'none'">📄 原文</button></div><div id="tx" class="passage" style="display:none;white-space:pre-wrap">${esc(SCRIPT_TEXT[q.s])}</div><div class="sub" style="margin-bottom:6px">先看题，再播放。考试时录音一般只放一遍，练熟以后试试只听一遍就答。</div>`;
+ if(q.seq)h+=`<div class="seq">${q.seq}</div>`;
+ if(q.grid)h+=`<div class="grid3">${q.grid.map(c=>`<div>${c}</div>`).join('')}</div>`;
+ return h;
+}
+function peekBtn(){return `<button class="ghost" onclick="peek()">💡 查看答案与讲解</button>`}
+function peek(){const q=cur.list[cur.i];const box=$('#peek');if(box.innerHTML){box.innerHTML='';return}
+ let ans=q.t==='mc'?q.o[q.a]:q.t==='num'?q.a:q.a;
+ box.innerHTML=`<div class="fb info"><b>正确答案 · Correct answer：${esc(ans)}</b>${q.ex?`<p>${q.ex}</p>`:''}${q.en?`<p>${q.en}</p>`:''}<p class="sub">看完自己再做一次，查看答案不会计分。</p></div>`}
+
+function mcHTML(q){
+ return contextHTML(q)+`<div class="q">${q.q}</div><div class="qzh">${q.zh||''}</div>`+
+  q.o.map((o,i)=>`<button class="opt" id="o${i}" onclick="pick(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')+
+  `<div>${peekBtn()}</div><div id="peek"></div><div id="fb"></div>`;
+}
+function pick(i){
+ const q=cur.list[cur.i];if(cur.answered[cur.i]!=null)return;
+ cur.answered[cur.i]=i;const ok=i===q.a;
+ q.o.forEach((_,k)=>{const b=$('#o'+k);b.disabled=true;if(k===q.a)b.classList.add('ok');else if(k===i)b.classList.add('no')});
+ mark(q,ok);
+ $('#peek').innerHTML='';
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✅ 答对了！':'❌ 正确答案是 '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]}</b><p>${q.ex||''}</p><p>${q.en||''}</p></div><button class="big" onclick="next()">下一题 →</button>`;
+}
+function numHTML(q){
+ return contextHTML(q)+`<div class="q">${q.q}</div><div class="qzh">${q.zh||''}</div><input type="text" id="ans" inputmode="decimal" placeholder="输入数字" onkeydown="if(event.key==='Enter')checkNum()"><button class="big" onclick="checkNum()">提交</button><div>${peekBtn()}</div><div id="peek"></div><div id="fb"></div>`;
+}
+function checkNum(){
+ const q=cur.list[cur.i];if(cur.answered[cur.i]!=null)return;
+ const v=$('#ans').value.replace(/[^0-9.\-]/g,'');if(v==='')return;
+ cur.answered[cur.i]=v;const ok=parseFloat(v)===q.a;mark(q,ok);
+ $('#ans').disabled=true;$('#peek').innerHTML='';
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✅ 答对了！':'❌ 正确答案是 '+q.a}</b><p>${q.ex}</p><p>${q.en}</p></div><button class="big" onclick="next()">下一题 →</button>`;
+}
+function spellHTML(q){
+ return `<div class="q">${esc(q.s).replace('______','<span style="color:var(--acc)">______</span>')}</div><div class="qzh">提示：${q.zh}　·　用澳洲的英式拼写</div>
+ <div class="row" style="margin-bottom:8px"><button class="ghost" onclick="say('${q.a}. ${esc(q.s.replace('______',q.a)).replace(/'/g,"\\'")}',0.85)">🔊 听读音</button></div>
+ <input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入单词" onkeydown="if(event.key==='Enter')checkSpell()"><button class="big" onclick="checkSpell()">提交</button><div>${peekBtn()}</div><div id="peek"></div><div id="fb"></div>`;
+}
+function checkSpell(){
+ const q=cur.list[cur.i];if(cur.answered[cur.i]!=null)return;
+ const v=$('#ans').value.trim();if(!v)return;
+ cur.answered[cur.i]=v;const lv=v.toLowerCase(),a=q.a.toLowerCase();
+ let cls,msg;
+ if(lv===a){cls='ok';msg='✅ 拼对了！'}
+ else if((q.alt||[]).includes(lv)){cls='warn';msg=`⚠️ ${esc(v)} 是美式拼写，澳洲学校用的是 ${q.a}`}
+ else{cls='no';msg=`❌ 正确拼写是 ${q.a}`}
+ mark(q,cls==='ok');$('#ans').disabled=true;$('#peek').innerHTML='';
+ $('#fb').innerHTML=`<div class="fb ${cls}"><b>${msg}</b><p>完整句子：${esc(q.s.replace('______',q.a))}</p>${q.alt?`<p>英式 ${q.a} ／ 美式 ${q.alt[0]}，在澳洲请用前者。</p>`:'<p>这个词英式美式一样，靠多默写记住。</p>'}</div><button class="big" onclick="next()">下一题 →</button>`;
+}
+function mark(q,ok){
+ if(ok){cur.correct++;delete S.wrong[q.id]}else{S.wrong[q.id]=1;cur.wrongs.push(q)}
+ save();
+}
+function next(){cur.i++;render()}
+
+// ====== 写作 ======
+function writeHTML(q){
+ return `<div class="sub">${q.type} · 7–9 年级卷要求约 150 词 · 30 分钟</div><div class="q">${q.p}</div><div class="qzh">${q.pzh}</div>
+ <details style="margin:6px 0 10px"><summary class="sub" style="cursor:pointer">🧭 不知道怎么写？看结构提示</summary><ol class="sub">${q.plan.map(x=>`<li>${x}</li>`).join('')}</ol></details>
+ <div class="row" style="justify-content:space-between;margin-bottom:6px"><span>⏱ <span class="timer" id="tm">30:00</span> <button class="ghost" id="tbtn" onclick="toggleTimer()">开始计时</button></span><span class="wc" id="wc">0 词</span></div>
+ <textarea id="essay" placeholder="在这里写作文。段落之间空一行。"></textarea>
+ <button class="big" onclick="submitWrite()">交卷，看对比</button><button class="big sec2" onclick="next()">跳过这题</button><div id="fb"></div>`;
+}
+let tLeft=1800;
+function initWrite(q){tLeft=1800;const ta=$('#essay');ta.value=S.drafts[q.id]||'';upWC();ta.addEventListener('input',()=>{S.drafts[q.id]=ta.value;save();upWC()})}
+function upWC(){const n=words($('#essay').value);const el=$('#wc');el.textContent=n+' 词';el.style.color=n>=140?'var(--good)':n>=100?'var(--warn)':'var(--mute)'}
+function toggleTimer(){
+ const b=$('#tbtn');
+ if(timerId){clearInterval(timerId);timerId=null;b.textContent='继续计时';return}
+ b.textContent='暂停';
+ timerId=setInterval(()=>{tLeft--;const m=Math.floor(Math.max(tLeft,0)/60),s=Math.max(tLeft,0)%60;const el=$('#tm');if(!el){clearInterval(timerId);timerId=null;return}
+  el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+  if(tLeft===180)el.style.color='var(--bad)';
+  if(tLeft<=0){clearInterval(timerId);timerId=null;el.textContent='时间到';b.textContent='已结束'}},1000);
+}
+const US2UK={color:'colour',colors:'colours',favorite:'favourite',neighbor:'neighbour',neighbors:'neighbours',center:'centre',theater:'theatre',meter:'metre',organize:'organise',organized:'organised',realize:'realise',realized:'realised',apologize:'apologise',traveled:'travelled',traveling:'travelling',canceled:'cancelled',behavior:'behaviour',honor:'honour',humor:'humour',flavor:'flavour',practicing:'practising',mom:'mum'};
+const LINKS=['firstly','secondly','finally','however','for example','for instance','because','although','as a result','in the end','suddenly','then','after that','overall','in my opinion','also','but','so'];
+function submitWrite(){
+ const q=cur.list[cur.i];const t=$('#essay').value.trim();
+ if(words(t)<10){alert('先写几句再交哦。');return}
+ stopAll();
+ const n=words(t);const paras=t.split(/\n\s*\n/).filter(x=>x.trim()).length;
+ const low=t.toLowerCase();
+ const used=LINKS.filter(w=>new RegExp('\\b'+w+'\\b').test(low));
+ const us=Object.keys(US2UK).filter(w=>new RegExp('\\b'+w+'\\b').test(low));
+ const sents=t.split(/[.!?]+/).filter(x=>x.trim());const avg=sents.length?Math.round(n/sents.length):0;
+ const caps=(t.match(/(^|[.!?]\s+)[a-z]/g)||[]).length;
+ const ok=(c)=>c?'✅':'⚠️';
+ S.done.write=1;save();
+ $('#fb').innerHTML=`
+ <div class="fb info"><b>🔍 自动检查（只看得出形式，内容要你自己对照范文）</b><ul class="auto">
+  <li>${ok(n>=140)} 字数：${n} 词（7–9 年级约 150 词，${n>=140?'够了':'还差一些，考场上字数明显不够会吃亏'}）</li>
+  <li>${ok(paras>=3)} 段落：${paras} 段${paras>=3?'':'（建议至少分 3 段，段落之间空一行）'}</li>
+  <li>${ok(used.length>=3)} 连接词：${used.length?used.join(', '):'没有找到'}${used.length>=3?'':'（试着用上 Firstly / However / For example / In the end）'}</li>
+  <li>${ok(!us.length)} 拼写：${us.length?'发现美式拼写 '+us.map(w=>w+' → '+US2UK[w]).join('，'):'没有发现常见的美式拼写'}</li>
+  <li>${ok(caps===0)} 句首大写：${caps?'有 '+caps+' 处句号后面没有大写':'没问题'}</li>
+  <li>📏 平均每句 ${avg} 词${avg<8?'（句子偏短，试着用 because / when / although 把两句连起来）':avg>25?'（句子偏长，注意别写成一句到底）':''}</li>
+ </ul></div>
+ <div class="cmp"><div class="col"><h3>你的作文</h3>${esc(t)}</div><div class="col"><h3>原创范文（约 ${words(q.model)} 词）</h3>${esc(q.model)}</div></div>
+ <div class="fb info"><b>✍️ 对照范文，自己打勾（按第 07 章的五条）</b><ul class="chk">
+  ${['内容：有没有直接回应题目，有没有具体细节','结构：开头、中间、结尾清楚，一段只讲一件事','词汇：有没有几个不那么简单的词，没有翻来覆去用 good / nice','语法：时态统一（讲过去的事用过去式），句子有长有短','拼写和标点：英式拼写，句首大写，句号逗号对'].map((x,i)=>`<li><label><input type="checkbox"> ${x}</label></li>`).join('')}
+ </ul><p class="sub">一次只改一个问题。改完在原题上重写一遍，草稿会自动保存。</p></div>
+ <button class="big" onclick="next()">下一题 →</button>`;
+ $('#fb').scrollIntoView({behavior:'smooth'});
+}
+
+// ====== 口语 ======
+function speakHTML(q){
+ return `<div class="sub">口语全程录音。先听问题，想 5 秒，再按红色按钮回答，尽量说满 30 秒。</div>
+ <div class="q">${q.q}</div><div class="qzh">${q.zh}</div>
+ <div class="row"><button class="ghost" onclick="say(${JSON.stringify(q.q).replace(/"/g,'&quot;')})">🔊 听问题</button><button class="ghost" onclick="var t=document.getElementById('tip');t.style.display=t.style.display==='none'?'block':'none'">🧭 回答公式</button></div>
+ <div id="tip" class="fb info" style="display:none"><b>回答公式</b>${q.tip}<p class="sub">救命句：Sorry, could you say that again, please? ／ That's a good question. Let me think for a moment.</p></div>
+ <div class="rec"><button class="recbtn" id="rb" onclick="toggleRec()">●</button><div><div id="rs">点红色按钮开始录音</div><div class="sub" id="rt"></div></div></div>
+ <div id="player"></div>
+ <button class="ghost" onclick="var m=document.getElementById('model');m.style.display=m.style.display==='none'?'block':'none'">📄 参考回答</button>
+ <div id="model" class="fb info" style="display:none"><b>参考回答（原创，示范怎么把回答说长）</b><p>${esc(q.model)}</p><button class="ghost" onclick="say(${JSON.stringify(q.model).replace(/"/g,'&quot;')},0.9)">🔊 听参考回答</button></div>
+ <div class="fb info"><b>听自己的录音，打勾</b><ul class="chk">${['说满 30 秒以上','不只回答了一个词，有理由和例子','停顿不太长，卡住时用了过渡句','听得清，关键词发音没问题'].map(x=>`<li><label><input type="checkbox"> ${x}</label></li>`).join('')}</ul></div>
+ <button class="big" onclick="S.done.speak=1;save();next()">下一题 →</button>`;
+}
+let chunks=[],recStart=0,recTick=null;
+async function toggleRec(){
+ const rb=$('#rb'),rs=$('#rs');
+ if(rec&&rec.state==='recording'){rec.stop();return}
+ if(!navigator.mediaDevices||!window.MediaRecorder){rs.textContent='这个浏览器不支持录音，可以用手机自带的录音 App 练。';return}
+ try{
+  const stream=await navigator.mediaDevices.getUserMedia({audio:true});
+  chunks=[];rec=new MediaRecorder(stream);
+  rec.ondataavailable=e=>chunks.push(e.data);
+  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(recTick);rb.classList.remove('on');rb.textContent='●';
+   const sec=Math.round((Date.now()-recStart)/1000);
+   const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));
+   rs.textContent=sec>=30?`录好了：${sec} 秒 👍`:`录好了：${sec} 秒（试着说满 30 秒）`;$('#rt').textContent='再按一次可以重录';
+   $('#player').innerHTML=`<audio controls src="${url}"></audio>`};
+  rec.start();recStart=Date.now();rb.classList.add('on');rb.textContent='■';rs.textContent='录音中…再按一次停止';
+  recTick=setInterval(()=>{$('#rt').textContent=Math.round((Date.now()-recStart)/1000)+' 秒'},500);
+ }catch(e){rs.textContent='没有拿到麦克风权限。请在浏览器地址栏允许使用麦克风，或用手机自带的录音 App 练。'}
+}
+
+// ====== 结束页 ======
+function finish(){
+ stopAll();
+ const sec=SECTIONS.find(s=>s.id===cur.id);
+ if(cur.id==='write'||cur.id==='speak'){
+  app.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:48px">🎉</div><h2>${sec.name} 练完了</h2><p class="sub">${cur.id==='write'?'写作没有自动打分。挑一篇问题最多的，按打勾清单只改一处，然后重写一遍。':'把今天的录音和一周后的录音放在一起听，最能看出进步。'}</p><button class="big" onclick="home()">回首页</button></div>`;return;
+ }
+ const n=cur.list.length,c=cur.correct;
+ if(cur.id!=='wrong'){if(S.best[cur.id]==null||c>S.best[cur.id])S.best[cur.id]=c;save()}
+ const est=sec&&sec.eng?`<p class="sub">按正确率粗略换算，约相当于单项 <b style="color:var(--acc)">${Math.round(c/n*20)}/20</b>（只供参考，不是官方分数）</p>`:'';
+ app.innerHTML=`<div class="card" style="text-align:center"><div class="sub">${cur.id==='wrong'?'错题复习':sec.name}</div><div class="score">${c} / ${n}</div>${est}
+ ${cur.wrongs.length?`<div style="text-align:left"><b>这次做错的题</b><ul class="wronglist">${cur.wrongs.map(q=>`<li>${q.t==='spell'?esc(q.s.replace('______',q.a)):q.q.replace(/<[^>]+>/g,'')} → <span style="color:var(--good)">${q.t==='mc'?esc(q.o[q.a]):esc(q.a)}</span></li>`).join('')}</ul><p class="sub">错题已经放进首页的「错题复习」，做对一次就会移出。</p></div>`:'<p>全对！🎯</p>'}
+ <button class="big" onclick="start('${cur.id}')">再做一遍</button><button class="big sec2" onclick="home()">回首页</button></div>`;
+}
+
+home();
+</script>
+</body>
+</html>
