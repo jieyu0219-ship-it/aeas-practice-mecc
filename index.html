@@ -2,77 +2,112 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AEAS 原创练习 · 7–9 年级</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F3EC">
+<title>AEAS 全科练习 · 7–9 年级</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Serif+SC:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0f1226;--card:#1b1f3b;--card2:#242a52;--ink:#f3f4ff;--mute:#a9addb;--acc:#ffcc33;--good:#2ee59d;--bad:#ff5c7a;--pur:#7c5cff;--blue:#3ec5ff;--warn:#ffb648}
+:root{--bg:#F7F3EC;--card:#FFFFFF;--ink:#23201C;--ink2:#3A352F;--mute:#6B645B;--line:#EDE6DA;--line2:#E4DCCF;--acc:#B4472F;--acc2:#8E3522;--soft:#F3E3DC;--track:#EFE8DD;--good:#2E7D5B;--goodbg:#E6F2EC;--goodink:#1D4D38;--bad:#C0392B;--badbg:#FBEAE7;--badink:#7A2318;--warn:#9A6212;--warnbg:#FBF1DE;--dark:#23201C;--serif:'Noto Serif SC','Songti SC',Georgia,serif}
 *{box-sizing:border-box}
-html,body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6}
-.wrap{max-width:560px;margin:0 auto;padding:16px 14px 80px}
-button{font-family:inherit;cursor:pointer}
-.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
-.iconbtn{width:40px;height:40px;border-radius:50%;border:none;background:var(--card);color:var(--ink);font-size:18px;flex:none}
-.bar{flex:1;height:8px;background:var(--card2);border-radius:8px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--acc);border-radius:8px;transition:width .3s}
-.card{background:var(--card);border-radius:18px;padding:16px;margin-bottom:14px}
-h1{font-size:22px;margin:6px 0 4px}
-h2{font-size:18px;margin:0 0 8px}
-.sub{color:var(--mute);font-size:13px}
-.tag{display:inline-block;font-size:12px;font-weight:600;padding:3px 10px;border-radius:20px;background:rgba(255,204,51,.15);color:var(--acc);margin-bottom:8px}
-.sec{display:flex;align-items:center;gap:12px;width:100%;text-align:left;border:none;background:var(--card);color:var(--ink);border-radius:16px;padding:14px;margin-bottom:10px}
-.sec .em{font-size:26px;width:40px;text-align:center}
-.sec .t{font-weight:700}
-.sec .d{font-size:12px;color:var(--mute)}
-.sec .best{margin-left:auto;font-size:12px;color:var(--good);white-space:nowrap}
-.q{font-size:17px;font-weight:700;margin:6px 0}
-.qzh{color:var(--mute);font-size:13px;margin-bottom:10px}
-.opt{display:block;width:100%;text-align:left;border:2px solid var(--card2);background:var(--card2);color:var(--ink);border-radius:14px;padding:12px 14px;margin:8px 0;font-size:15px}
-.opt:hover{border-color:var(--pur)}
-.opt.ok{border-color:var(--good);background:rgba(46,229,157,.12)}
-.opt.no{border-color:var(--bad);background:rgba(255,92,122,.12)}
+[hidden]{display:none!important}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:520px;margin:0 auto;padding:20px 18px 48px;display:flex;flex-direction:column;gap:14px;min-height:100vh}
+button,a.btn{font-family:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+h1,h2{font-family:var(--serif);margin:0;letter-spacing:.5px}
+.eyebrow{font-size:12px;font-weight:600;letter-spacing:1px;color:var(--acc)}
+.sub{font-size:13px;color:var(--mute);margin:0}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.head h1{font-size:28px;line-height:1.25;margin:6px 0 4px}
+.round{width:44px;height:44px;border-radius:22px;border:1px solid var(--line2);background:var(--card);display:flex;align-items:center;justify-content:center;flex:none;color:var(--ink)}
+.cont{background:var(--dark);color:#F7F3EC;border-radius:18px;padding:16px;display:flex;align-items:center;gap:14px}
+.cont .k{font-size:12px;color:#CFC6B8}
+.cont .t{font-size:17px;font-weight:700;margin-top:2px}
+.cont .tr{height:6px;background:#3D3832;border-radius:3px;margin-top:10px}.cont .tr i{display:block;height:6px;background:#E9A58F;border-radius:3px}
+.cont button{min-width:76px;height:44px;border-radius:22px;border:none;background:#E9A58F;color:#23201C;font-weight:700;font-size:15px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.stat{background:var(--card);border-radius:14px;padding:8px 12px}
+.stat b{font-size:20px;font-weight:700}.stat b small{font-size:13px;color:var(--mute);font-weight:400}
+.stat span{display:block;font-size:12px;color:var(--mute)}
+.sechead{display:flex;justify-content:space-between;align-items:baseline}.sechead h2{font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.subj{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px;text-align:left;display:flex;flex-direction:column;gap:8px;color:var(--ink)}
+.subj:hover,.subj:focus-visible{border-color:var(--acc)}
+.subj .r{display:flex;align-items:center;gap:10px}
+.mono{width:32px;height:32px;border-radius:10px;background:var(--soft);color:var(--acc);font-family:var(--serif);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none}
+.subj .n{display:flex;flex-direction:column;line-height:1.3}.subj .n b{font-size:14px}.subj .n span{font-size:11px;color:var(--mute)}
+.pb{display:flex;align-items:center;gap:8px}.pb .tr{flex:1;height:4px;background:var(--track);border-radius:2px}.pb .tr i{display:block;height:4px;border-radius:2px;background:var(--acc)}.pb span{font-size:11px;color:var(--mute);white-space:nowrap}
+.outline{height:46px;border-radius:23px;border:1.5px solid var(--acc);background:transparent;color:var(--acc);font-size:15px;font-weight:700}
+.primary{display:flex;width:100%;height:50px;border-radius:25px;border:none;background:var(--acc);color:#fff;font-size:16px;font-weight:700;align-items:center;justify-content:center;text-decoration:none}
+.primary:disabled{opacity:.5}
+.secondary{display:flex;width:100%;height:46px;border-radius:23px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-size:15px;font-weight:600;align-items:center;justify-content:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.note{font-size:12.5px;color:var(--mute);line-height:1.7}
+.note a{color:var(--acc)}
+.top{display:flex;align-items:center;gap:12px}
+.bar{flex:1;height:6px;background:#E8DFD2;border-radius:3px}.bar i{display:block;height:6px;background:var(--acc);border-radius:3px;transition:width .3s}
+.count{font-size:13px;font-weight:600;color:var(--mute)}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:12px;background:var(--soft);color:var(--acc2)}
+.tag.plain{background:var(--card);color:var(--mute);font-weight:400}
+.passage{font-family:var(--serif);font-size:14.5px;line-height:1.75;color:var(--ink2)}
+.passage p{margin:0 0 10px}.passage p:last-child{margin:0}
+.passage.clip{max-height:7.1em;overflow:hidden;-webkit-mask-image:linear-gradient(#000 60%,transparent)}
+.link{border:none;background:none;padding:6px 0;font-size:13px;font-weight:600;color:var(--acc)}
+.q{margin:0;font-size:19px;line-height:1.4;font-weight:700;font-family:Inter,"PingFang SC",sans-serif;letter-spacing:0}
+.qzh{margin:4px 0 0;font-size:13px;color:var(--mute)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{min-height:48px;border-radius:14px;border:1.5px solid var(--line2);background:var(--card);padding:10px 14px;text-align:left;font-size:15px;color:var(--ink);display:flex;gap:10px;align-items:center}
+.opt .l{font-weight:700;color:var(--mute);flex:none}.opt .x{flex:1}.opt svg{flex:none}
+.opt:not(:disabled):hover{border-color:var(--acc)}
+.opt.ok{border:2px solid var(--good);background:var(--goodbg);color:var(--goodink)}.opt.ok .l{color:var(--goodink)}
+.opt.no{border:2px solid var(--bad);background:var(--badbg);color:var(--badink)}.opt.no .l{color:var(--badink)}
 .opt:disabled{cursor:default}
-.big{display:block;width:100%;border:none;border-radius:14px;padding:13px;font-size:16px;font-weight:700;background:var(--acc);color:#1a1a1a;margin-top:12px}
-.big.sec2{background:var(--card2);color:var(--ink)}
-.ghost{border:1.5px dashed #4a4f8a;background:transparent;color:var(--ink);border-radius:12px;padding:7px 12px;font-size:13px;margin:4px 6px 4px 0}
-.fb{border-radius:14px;padding:12px 14px;margin-top:12px;font-size:14px}
-.fb.ok{background:rgba(46,229,157,.12);border:1.5px solid var(--good)}
-.fb.no{background:rgba(255,92,122,.12);border:1.5px solid var(--bad)}
-.fb.warn{background:rgba(255,182,72,.12);border:1.5px solid var(--warn)}
-.fb.info{background:var(--card2);border:1.5px solid #3a4080}
-.fb b{display:block;margin-bottom:4px}
-.fb p{margin:4px 0}
-.passage{background:#151937;border-radius:14px;padding:12px 14px;font-size:14.5px;line-height:1.75;max-height:280px;overflow:auto;margin-bottom:10px;border:1px solid #2b3163}
-.passage p{margin:0 0 10px}
-input[type=text]{width:100%;font-size:17px;padding:12px 14px;border-radius:14px;border:2px solid var(--card2);background:#151937;color:var(--ink);font-family:inherit}
-input[type=text]:focus,textarea:focus{outline:none;border-color:var(--pur)}
-textarea{width:100%;min-height:260px;font-size:15px;line-height:1.7;padding:12px 14px;border-radius:14px;border:2px solid var(--card2);background:#151937;color:var(--ink);font-family:inherit;resize:vertical}
-.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.timer{font-variant-numeric:tabular-nums;font-weight:700;color:var(--acc)}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.chip{height:36px;padding:0 14px;border-radius:18px;border:1px solid var(--line2);background:var(--card);color:var(--ink);font-size:13px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.chip svg{flex:none}
+.fb{background:var(--card);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:4px;border:1px solid var(--line)}
+.fb .h{font-size:14px;font-weight:700}
+.fb.ok .h{color:var(--good)}.fb.no .h{color:var(--badink)}.fb.warn .h{color:var(--warn)}.fb.info .h{color:var(--ink)}
+.fb.warn{background:var(--warnbg);border-color:#EED9B0}
+.fb p{margin:0;font-size:13.5px;line-height:1.65}.fb p.en{color:var(--mute);font-size:13px}
+input.ans{width:100%;font-size:17px;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font-family:inherit}
+input.ans:focus,textarea:focus{outline:none;border-color:var(--acc)}
+textarea{width:100%;min-height:280px;font-size:15px;line-height:1.75;padding:14px;border-radius:16px;border:1.5px solid var(--line2);background:var(--card);color:var(--ink);font-family:var(--serif);resize:vertical}
+.wbar{display:flex;justify-content:space-between;align-items:center}
+.timer{font-variant-numeric:tabular-nums;font-weight:700;font-size:18px}
 .wc{font-size:13px;color:var(--mute)}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+details summary{cursor:pointer;font-size:13px;color:var(--acc);font-weight:600}
+details ol{margin:6px 0 0;padding-left:20px;font-size:13px;color:var(--ink2)}
+.checks{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-direction:column;gap:6px}
+.checks li{display:flex;gap:8px;font-size:13.5px;line-height:1.55}
+.dot{width:20px;height:20px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;margin-top:1px}
+.dot.ok{background:var(--goodbg);color:var(--good)}.dot.no{background:var(--warnbg);color:var(--warn)}.dot.i{background:var(--soft);color:var(--acc)}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:620px){.cmp{grid-template-columns:1fr}}
-.cmp .col{background:#151937;border-radius:14px;padding:12px;font-size:14px;white-space:pre-wrap;border:1px solid #2b3163}
-.cmp .col h3{margin:0 0 6px;font-size:14px;color:var(--acc)}
-.chk li{list-style:none;margin:6px 0}
-.chk{padding:0;margin:8px 0}
-.chk label{display:flex;gap:8px;align-items:flex-start;font-size:14px}
-.auto li{margin:4px 0;font-size:14px}
-.rec{display:flex;gap:10px;align-items:center;margin:10px 0}
-.recbtn{width:64px;height:64px;border-radius:50%;border:none;background:var(--bad);color:#fff;font-size:24px}
-.recbtn.on{animation:pulse 1s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(255,92,122,.25)}}
-audio{width:100%;margin-top:6px}
-.score{font-size:40px;font-weight:800;color:var(--acc);margin:6px 0}
-.note{font-size:12px;color:var(--mute);margin-top:10px}
-.grid3{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center;margin:10px 0}
-.grid3 div{height:56px;border-radius:10px;background:var(--card2);display:flex;align-items:center;justify-content:center;font-size:26px}
-.seq{font-size:30px;letter-spacing:10px;text-align:center;margin:10px 0}
-a{color:var(--blue)}
-.wronglist li{margin:6px 0;font-size:14px}
+.cmp .col{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:14px;line-height:1.75;white-space:pre-wrap;font-family:var(--serif)}
+.cmp .col h3{margin:0 0 8px;font-size:13px;font-family:Inter,"PingFang SC",sans-serif;color:var(--acc);letter-spacing:.5px}
+.selfcheck label{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;padding:6px 0}
+.selfcheck input{width:18px;height:18px;accent-color:var(--acc);margin-top:2px;flex:none}
+.rec{display:flex;gap:14px;align-items:center}
+.recbtn{width:68px;height:68px;border-radius:34px;border:none;background:var(--acc);display:flex;align-items:center;justify-content:center;flex:none}
+.recbtn.on{animation:pulse 1.2s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 10px rgba(180,71,47,.18)}}
+audio{width:100%}
+.seq{font-size:30px;letter-spacing:10px;text-align:center;padding:8px 0}
+.grid3{display:grid;grid-template-columns:repeat(3,56px);gap:6px;justify-content:center}
+.grid3 div{height:56px;border-radius:12px;background:var(--soft);display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--ink)}
+.result{text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.score{font-family:var(--serif);font-size:48px;font-weight:700;color:var(--acc);line-height:1.1}
+.wl{list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:8px;text-align:left}
+.wl li{font-size:13.5px;line-height:1.55;padding:10px 12px;background:var(--bg);border-radius:12px}
+.wl li b{color:var(--good);font-weight:600}
+.foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.small{font-size:12px;border:none;background:none;color:var(--mute);text-decoration:underline;padding:8px 0}
 </style>
 </head>
 <body>
-<div class="wrap" id="app"></div>
+<main class="wrap" id="app"></main>
 <script>
 // ====== 题库：全部为原创练习题，不是 AEAS 官方真题 ======
 const SECTIONS = [
@@ -195,11 +230,32 @@ const Q = {
 // 给每题编号
 Object.keys(Q).forEach(k=>Q[k].forEach((q,i)=>q.id=q.id||k+(i+1)));
 
+
 // ====== 存档 ======
 const KEY='aeas-practice-v1';
 let S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
-S.best=S.best||{};S.wrong=S.wrong||{};S.drafts=S.drafts||{};S.done=S.done||{};
+S.best=S.best||{};S.wrong=S.wrong||{};S.drafts=S.drafts||{};S.done=S.done||{};S.stat=S.stat||{c:0,n:0};S.wdone=S.wdone||{};S.sdone=S.sdone||{};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const MONO={vocab:'词',spell:'拼',read:'读',listen:'听',write:'写',speak:'说',math:'数',nv:'图'};
+const ZH={vocab:['词汇','Vocabulary'],spell:['拼写','Spelling'],read:['阅读','Reading'],listen:['听力','Listening'],write:['写作','Writing'],speak:['口语','Speaking'],math:['数学推理','Maths'],nv:['非语言','Non-verbal']};
+const KIND={vocab:'选词 · 近义 · 词形',spell:'英式拼写',math:'不用计算器',nv:'图形规律'};
+
+// ====== 图标 ======
+const I={
+ x:'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ ok:'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2E7D5B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></svg>',
+ no:'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#C0392B" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>',
+ play:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5v14l12-7z"/></svg>',
+ slow:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2 2M10 2h4"/></svg>',
+ stop:'<svg aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>',
+ text:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 6h14M5 12h14M5 18h9"/></svg>',
+ sound:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>',
+ bulb:'<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg>',
+ mic:'<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>',
+ recstop:'<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="#fff"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>',
+ reset:'<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>'
+};
 
 // ====== 朗读 ======
 let voice=null;
@@ -216,132 +272,155 @@ const $=s=>document.querySelector(s);
 const app=$('#app');
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const words=t=>(t.trim().match(/[A-Za-z0-9'’-]+/g)||[]).length;
+const secOf=q=>Object.keys(Q).find(k=>Q[k].includes(q));
 let cur=null, timerId=null, rec=null;
-
 function stopAll(){if(timerId){clearInterval(timerId);timerId=null}if('speechSynthesis' in window)speechSynthesis.cancel();if(rec&&rec.state==='recording'){try{rec.stop()}catch(e){}}}
+
+function secMeta(id){
+ const tot=Q[id].length;
+ if(id==='write'){const d=Object.keys(S.wdone).length;return {pct:d/tot,meta:d?`${d}/${tot} 篇`:`${tot} 题`}}
+ if(id==='speak'){const d=Object.keys(S.sdone).length;return {pct:d/tot,meta:d?`${d}/${tot} 问`:`${tot} 问`}}
+ if(S.last&&S.last.sec===id)return {pct:S.last.i/tot,meta:`${S.last.i}/${tot}`};
+ if(S.best[id]!=null)return {pct:1,meta:`最好 ${S.best[id]}/${tot}`};
+ return {pct:0,meta:`${tot} 题`};
+}
 
 // ====== 首页 ======
 function home(){
  stopAll();cur=null;
  const wrongN=Object.keys(S.wrong).length;
+ const practiced=SECTIONS.filter(s=>S.best[s.id]!=null||(s.id==='write'&&Object.keys(S.wdone).length)||(s.id==='speak'&&Object.keys(S.sdone).length)).length;
+ const rate=S.stat.n?Math.round(S.stat.c/S.stat.n*100):null;
+ const L=S.last&&Q[S.last.sec]&&S.last.i<Q[S.last.sec].length?S.last:null;
  app.innerHTML=`
- <div class="card">
-  <span class="tag">原创练习 · 非官方真题</span>
-  <h1>AEAS 全科练习 · 7–9 年级</h1>
-  <div class="sub">配套《孩子出国前的 AEAS 考试：一个陪考妈妈的备考攻略》。选择题点完马上出答案和中英讲解；写作可以和范文对比；口语可以录音回放。进度自动保存在这台设备上。</div>
+ <div class="head">
+  <div>
+   <div class="eyebrow">原创练习 · 非官方真题</div>
+   <h1>AEAS 全科练习</h1>
+   <p class="sub">7–9 年级 · 配套《孩子出国前的 AEAS 考试》</p>
+  </div>
+  <button class="round" aria-label="清空进度" title="清空进度" onclick="if(confirm('确定清空所有进度和草稿吗？')){localStorage.removeItem(KEY);location.reload()}">${I.reset}</button>
  </div>
- ${SECTIONS.map(s=>{const b=S.best[s.id];const tot=Q[s.id].length;
-   const badge=s.id==='write'||s.id==='speak'?(S.done[s.id]?'✓ 练过':''):(b!=null?`最好 ${b}/${tot}`:'');
-   return `<button class="sec" onclick="start('${s.id}')"><span class="em">${s.em}</span><span><div class="t">${s.name}</div><div class="d">${s.desc}</div></span><span class="best">${badge}</span></button>`}).join('')}
- ${wrongN?`<button class="sec" onclick="start('wrong')" style="border:1.5px solid var(--bad)"><span class="em">🔁</span><span><div class="t">错题复习</div><div class="d">${wrongN} 道还没做对的题</div></span></button>`:''}
- <div class="card"><div class="sub">
-  📌 用法建议：先做一遍「词汇、阅读、听力」当摸底，看哪项最弱；写作每周写一篇，和范文对比后重写；口语每天录一个问题。<br><br>
-  ⚠️ 这里的题目全部由本书作者原创，用来练能力，不代表 AEAS 真题的难度和题型。想看真题样式，请买官方练习材料：<a href="https://aeas.com.cn/practice-test-materials" target="_blank">aeas.com.cn/practice-test-materials</a>。分数估算只供参考，不是官方分数。<br><br>
-  🔊 听力和拼写的读音用的是浏览器自带的朗读，电脑或手机上的 Chrome、Safari 都可以。口语录音需要允许使用麦克风。
+ ${L?`<div class="cont"><div style="flex:1"><div class="k">继续上次</div><div class="t">${ZH[L.sec][0]} ${ZH[L.sec][1]} · 第 ${L.i+1} 题</div><div class="tr"><i style="width:${Math.round(L.i/Q[L.sec].length*100)}%"></i></div></div><button onclick="resume()">继续</button></div>`
+  :`<div class="cont"><div style="flex:1"><div class="k">第一次来？</div><div class="t">先做词汇、阅读、听力摸个底</div></div><button onclick="start('vocab')">开始</button></div>`}
+ <div class="stats">
+  <div class="stat"><b>${practiced}<small>/8</small></b><span>已练科目</span></div>
+  <div class="stat"><b>${rate==null?'–':rate}<small>${rate==null?'':'%'}</small></b><span>正确率</span></div>
+  <div class="stat"><b style="color:var(--acc)">${wrongN}</b><span>待复习错题</span></div>
  </div>
- <button class="ghost" onclick="if(confirm('确定清空所有进度和草稿吗？')){localStorage.removeItem(KEY);location.reload()}">清空进度</button></div>`;
+ <div class="sechead"><h2>八个科目</h2><span class="sub" style="font-size:12px">英语五项各 20 分</span></div>
+ <div class="grid">
+ ${SECTIONS.map(s=>{const m=secMeta(s.id);return `<button class="subj" onclick="start('${s.id}')"><div class="r"><span class="mono">${MONO[s.id]}</span><span class="n"><b>${ZH[s.id][0]}</b><span>${ZH[s.id][1]}</span></span></div><div class="pb"><div class="tr"><i style="width:${Math.round(m.pct*100)}%"></i></div><span>${m.meta}</span></div></button>`}).join('')}
+ </div>
+ ${wrongN?`<button class="outline" onclick="start('wrong')">错题复习 · ${wrongN} 道</button>`:''}
+ <div class="card note">
+  <b style="color:var(--ink)">怎么用</b><br>
+  先做一遍词汇、阅读、听力，看哪项最弱；写作每周写一篇，和范文对比后重写；口语每天录一个问题。<br><br>
+  题目全部由本书作者原创，用来练能力，不代表 AEAS 真题的难度和题型。想看真题样式，请买官方练习材料：<a href="https://aeas.com.cn/practice-test-materials" target="_blank" rel="noopener">aeas.com.cn/practice-test-materials</a>。分数估算只供参考，不是官方分数。<br><br>
+  听力和拼写用浏览器自带的朗读，Chrome、Safari 都可以；口语录音需要允许使用麦克风。进度只保存在这台设备上。
+ </div>`;
  window.scrollTo(0,0);
 }
 
 // ====== 开始一个科目 ======
-function start(id){
+function start(id,at){
  stopAll();
  let list;
  if(id==='wrong'){list=[];Object.keys(Q).forEach(k=>Q[k].forEach(q=>{if(S.wrong[q.id])list.push(q)}));if(!list.length)return home()}
  else list=Q[id];
- cur={id,list,i:0,correct:0,answered:{},wrongs:[]};
+ cur={id,list,i:at||0,correct:0,answered:{},wrongs:[]};
  render();
 }
+function resume(){start(S.last.sec,S.last.i)}
 
-function header(){
- const n=cur.list.length,p=Math.round(cur.i/n*100);
- return `<div class="top"><button class="iconbtn" onclick="home()" title="返回">✕</button><div class="bar"><i style="width:${p}%"></i></div><span class="sub">${cur.i+1}/${n}</span></div>`;
+function header(q){
+ const n=cur.list.length,p=Math.round(cur.i/n*100);const sid=secOf(q);
+ return `<div class="top"><button class="round" onclick="home()" aria-label="返回首页">${I.x}</button><div class="bar"><i style="width:${p}%"></i></div><span class="count">${cur.i+1} / ${n}</span></div>
+ <div class="tags">${cur.id==='wrong'?'<span class="tag">错题复习</span>':''}<span class="tag">${ZH[sid][0]} ${ZH[sid][1]}</span>${q.type?`<span class="tag plain">${q.type}</span>`:KIND[sid]?`<span class="tag plain">${KIND[sid]}</span>`:''}</div>`;
 }
 
 function render(){
  stopAll();
  if(cur.i>=cur.list.length)return finish();
  const q=cur.list[cur.i];
- let h=header()+'<div class="card">';
- const secName=(SECTIONS.find(s=>Q[s.id].includes(q))||{}).name||'';
- h+=`<span class="tag">${cur.id==='wrong'?'🔁 错题复习 · ':''}${secName}</span>`;
+ if(cur.id!=='wrong'&&cur.id!=='write'&&cur.id!=='speak'){S.last={sec:cur.id,i:cur.i};save()}
+ let h=header(q);
  if(q.t==='mc')h+=mcHTML(q);
  else if(q.t==='num')h+=numHTML(q);
  else if(q.t==='spell')h+=spellHTML(q);
  else if(q.t==='write')h+=writeHTML(q);
  else if(q.t==='speak')h+=speakHTML(q);
- h+='</div>';
  app.innerHTML=h;
  window.scrollTo(0,0);
  if(q.t==='write')initWrite(q);
- if(q.t==='spell'){const el=$('#ans');el&&el.focus()}
 }
 
 function contextHTML(q){
  let h='';
- if(q.p)h+=`<div class="passage">${PASSAGES[q.p]}</div>`;
- if(q.s)h+=`<div class="row" style="margin-bottom:8px"><button class="ghost" onclick="say(SCRIPTS['${q.s}'],0.92)">▶️ 播放录音</button><button class="ghost" onclick="say(SCRIPTS['${q.s}'],0.75)">🐢 慢速</button><button class="ghost" onclick="speechSynthesis.cancel()">⏹ 停</button><button class="ghost" onclick="var t=document.getElementById('tx');t.style.display=t.style.display==='none'?'block':'none'">📄 原文</button></div><div id="tx" class="passage" style="display:none;white-space:pre-wrap">${esc(SCRIPT_TEXT[q.s])}</div><div class="sub" style="margin-bottom:6px">先看题，再播放。考试时录音一般只放一遍，练熟以后试试只听一遍就答。</div>`;
- if(q.seq)h+=`<div class="seq">${q.seq}</div>`;
- if(q.grid)h+=`<div class="grid3">${q.grid.map(c=>`<div>${c}</div>`).join('')}</div>`;
+ if(q.p){const first=cur.i===0||cur.list[cur.i-1].p!==q.p;h+=`<div class="card"><div class="passage ${first?'':'clip'}" id="psg">${PASSAGES[q.p]}</div><button class="link" onclick="var p=document.getElementById('psg');p.classList.toggle('clip');this.textContent=p.classList.contains('clip')?'展开全文':'收起'">${first?'收起':'展开全文'}</button></div>`}
+ if(q.s)h+=`<div class="card" style="display:flex;flex-direction:column;gap:10px"><div class="tools"><button class="chip" onclick="say(SCRIPTS['${q.s}'],0.92)">${I.play}播放录音</button><button class="chip" onclick="say(SCRIPTS['${q.s}'],0.75)">${I.slow}慢速</button><button class="chip" onclick="speechSynthesis.cancel()">${I.stop}停</button><button class="chip" onclick="var t=document.getElementById('tx');t.hidden=!t.hidden">${I.text}原文</button></div><div id="tx" class="passage" hidden style="white-space:pre-wrap">${esc(SCRIPT_TEXT[q.s])}</div><p class="sub" style="font-size:12px">先看题，再播放。考试时录音一般只放一遍，练熟以后试试只听一遍就答。</p></div>`;
+ if(q.seq)h+=`<div class="card seq">${q.seq}</div>`;
+ if(q.grid)h+=`<div class="card"><div class="grid3">${q.grid.map(c=>`<div>${c}</div>`).join('')}</div></div>`;
  return h;
 }
-function peekBtn(){return `<button class="ghost" onclick="peek()">💡 查看答案与讲解</button>`}
+function qHead(q){return `<div><h1 class="q">${q.q}</h1>${q.zh?`<p class="qzh">${q.zh}</p>`:''}</div>`}
+function peekBtn(){return `<div class="tools"><button class="chip" onclick="peek()">${I.bulb}查看答案与讲解</button></div><div id="peek"></div>`}
 function peek(){const q=cur.list[cur.i];const box=$('#peek');if(box.innerHTML){box.innerHTML='';return}
- let ans=q.t==='mc'?q.o[q.a]:q.t==='num'?q.a:q.a;
- box.innerHTML=`<div class="fb info"><b>正确答案 · Correct answer：${esc(ans)}</b>${q.ex?`<p>${q.ex}</p>`:''}${q.en?`<p>${q.en}</p>`:''}<p class="sub">看完自己再做一次，查看答案不会计分。</p></div>`}
+ const ans=q.t==='mc'?String.fromCharCode(65+q.a)+'. '+q.o[q.a]:q.a;
+ box.innerHTML=`<div class="fb info"><div class="h">正确答案：${esc(ans)}</div>${q.ex?`<p>${q.ex}</p>`:''}${q.en?`<p class="en">${q.en}</p>`:''}<p class="en">看完自己再做一次，查看答案不计分。</p></div>`}
 
 function mcHTML(q){
- return contextHTML(q)+`<div class="q">${q.q}</div><div class="qzh">${q.zh||''}</div>`+
-  q.o.map((o,i)=>`<button class="opt" id="o${i}" onclick="pick(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')+
-  `<div>${peekBtn()}</div><div id="peek"></div><div id="fb"></div>`;
+ return contextHTML(q)+qHead(q)+`<div class="opts">`+
+  q.o.map((o,i)=>`<button class="opt" id="o${i}" onclick="pick(${i})"><span class="l">${String.fromCharCode(65+i)}</span><span class="x">${o}</span></button>`).join('')+
+  `</div>${peekBtn()}<div id="fb" style="display:contents"></div>`;
 }
 function pick(i){
  const q=cur.list[cur.i];if(cur.answered[cur.i]!=null)return;
  cur.answered[cur.i]=i;const ok=i===q.a;
- q.o.forEach((_,k)=>{const b=$('#o'+k);b.disabled=true;if(k===q.a)b.classList.add('ok');else if(k===i)b.classList.add('no')});
- mark(q,ok);
- $('#peek').innerHTML='';
- $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✅ 答对了！':'❌ 正确答案是 '+String.fromCharCode(65+q.a)+'. '+q.o[q.a]}</b><p>${q.ex||''}</p><p>${q.en||''}</p></div><button class="big" onclick="next()">下一题 →</button>`;
+ q.o.forEach((_,k)=>{const b=$('#o'+k);b.disabled=true;if(k===q.a){b.classList.add('ok');b.insertAdjacentHTML('beforeend',I.ok)}else if(k===i){b.classList.add('no');b.insertAdjacentHTML('beforeend',I.no)}});
+ mark(q,ok);$('#peek').innerHTML='';
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="h">${ok?'答对了':'正确答案是 '+String.fromCharCode(65+q.a)}</div><p>${q.ex||''}</p><p class="en">${q.en||''}</p></div><button class="primary" onclick="next()">下一题</button>`;
 }
 function numHTML(q){
- return contextHTML(q)+`<div class="q">${q.q}</div><div class="qzh">${q.zh||''}</div><input type="text" id="ans" inputmode="decimal" placeholder="输入数字" onkeydown="if(event.key==='Enter')checkNum()"><button class="big" onclick="checkNum()">提交</button><div>${peekBtn()}</div><div id="peek"></div><div id="fb"></div>`;
+ return contextHTML(q)+qHead(q)+`<input class="ans" type="text" id="ans" inputmode="decimal" placeholder="输入数字" aria-label="答案" onkeydown="if(event.key==='Enter')checkNum()"><button class="primary" id="sub" onclick="checkNum()">提交</button>${peekBtn()}<div id="fb" style="display:contents"></div>`;
 }
 function checkNum(){
  const q=cur.list[cur.i];if(cur.answered[cur.i]!=null)return;
  const v=$('#ans').value.replace(/[^0-9.\-]/g,'');if(v==='')return;
  cur.answered[cur.i]=v;const ok=parseFloat(v)===q.a;mark(q,ok);
- $('#ans').disabled=true;$('#peek').innerHTML='';
- $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><b>${ok?'✅ 答对了！':'❌ 正确答案是 '+q.a}</b><p>${q.ex}</p><p>${q.en}</p></div><button class="big" onclick="next()">下一题 →</button>`;
+ $('#ans').disabled=true;$('#sub').remove();$('#peek').innerHTML='';
+ $('#fb').innerHTML=`<div class="fb ${ok?'ok':'no'}"><div class="h">${ok?'答对了':'正确答案是 '+q.a}</div><p>${q.ex}</p><p class="en">${q.en}</p></div><button class="primary" onclick="next()">下一题</button>`;
 }
 function spellHTML(q){
- return `<div class="q">${esc(q.s).replace('______','<span style="color:var(--acc)">______</span>')}</div><div class="qzh">提示：${q.zh}　·　用澳洲的英式拼写</div>
- <div class="row" style="margin-bottom:8px"><button class="ghost" onclick="say('${q.a}. ${esc(q.s.replace('______',q.a)).replace(/'/g,"\\'")}',0.85)">🔊 听读音</button></div>
- <input type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入单词" onkeydown="if(event.key==='Enter')checkSpell()"><button class="big" onclick="checkSpell()">提交</button><div>${peekBtn()}</div><div id="peek"></div><div id="fb"></div>`;
+ const spoken=(q.a+'. '+q.s.replace('______',q.a)).replace(/'/g,"\\'").replace(/"/g,'&quot;');
+ return `<div><h1 class="q">${esc(q.s).replace('______','<span style="color:var(--acc)">______</span>')}</h1><p class="qzh">提示：${q.zh} · 用澳洲的英式拼写</p></div>
+ <div class="tools"><button class="chip" onclick="say('${spoken}',0.85)">${I.sound}听读音</button></div>
+ <input class="ans" type="text" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="输入单词" aria-label="答案" onkeydown="if(event.key==='Enter')checkSpell()"><button class="primary" id="sub" onclick="checkSpell()">提交</button>${peekBtn()}<div id="fb" style="display:contents"></div>`;
 }
 function checkSpell(){
  const q=cur.list[cur.i];if(cur.answered[cur.i]!=null)return;
  const v=$('#ans').value.trim();if(!v)return;
  cur.answered[cur.i]=v;const lv=v.toLowerCase(),a=q.a.toLowerCase();
  let cls,msg;
- if(lv===a){cls='ok';msg='✅ 拼对了！'}
- else if((q.alt||[]).includes(lv)){cls='warn';msg=`⚠️ ${esc(v)} 是美式拼写，澳洲学校用的是 ${q.a}`}
- else{cls='no';msg=`❌ 正确拼写是 ${q.a}`}
- mark(q,cls==='ok');$('#ans').disabled=true;$('#peek').innerHTML='';
- $('#fb').innerHTML=`<div class="fb ${cls}"><b>${msg}</b><p>完整句子：${esc(q.s.replace('______',q.a))}</p>${q.alt?`<p>英式 ${q.a} ／ 美式 ${q.alt[0]}，在澳洲请用前者。</p>`:'<p>这个词英式美式一样，靠多默写记住。</p>'}</div><button class="big" onclick="next()">下一题 →</button>`;
+ if(lv===a){cls='ok';msg='拼对了'}
+ else if((q.alt||[]).includes(lv)){cls='warn';msg=`${esc(v)} 是美式拼写，澳洲学校用 ${q.a}`}
+ else{cls='no';msg=`正确拼写是 ${q.a}`}
+ mark(q,cls==='ok');$('#ans').disabled=true;$('#sub').remove();$('#peek').innerHTML='';
+ $('#fb').innerHTML=`<div class="fb ${cls}"><div class="h">${msg}</div><p>${esc(q.s.replace('______',q.a))}</p><p class="en">${q.alt?`英式 ${q.a} ／ 美式 ${q.alt[0]}，在澳洲请用前者。`:'这个词英式美式拼法一样，靠多默写记住。'}</p></div><button class="primary" onclick="next()">下一题</button>`;
 }
 function mark(q,ok){
- if(ok){cur.correct++;delete S.wrong[q.id]}else{S.wrong[q.id]=1;cur.wrongs.push(q)}
+ S.stat.n++;if(ok){S.stat.c++;cur.correct++;delete S.wrong[q.id]}else{S.wrong[q.id]=1;cur.wrongs.push(q)}
  save();
 }
-function next(){cur.i++;render()}
+function next(){cur.i++;if(cur.id!=='wrong'&&cur.id!=='write'&&cur.id!=='speak'){S.last={sec:cur.id,i:cur.i};save()}render()}
 
 // ====== 写作 ======
 function writeHTML(q){
- return `<div class="sub">${q.type} · 7–9 年级卷要求约 150 词 · 30 分钟</div><div class="q">${q.p}</div><div class="qzh">${q.pzh}</div>
- <details style="margin:6px 0 10px"><summary class="sub" style="cursor:pointer">🧭 不知道怎么写？看结构提示</summary><ol class="sub">${q.plan.map(x=>`<li>${x}</li>`).join('')}</ol></details>
- <div class="row" style="justify-content:space-between;margin-bottom:6px"><span>⏱ <span class="timer" id="tm">30:00</span> <button class="ghost" id="tbtn" onclick="toggleTimer()">开始计时</button></span><span class="wc" id="wc">0 词</span></div>
- <textarea id="essay" placeholder="在这里写作文。段落之间空一行。"></textarea>
- <button class="big" onclick="submitWrite()">交卷，看对比</button><button class="big sec2" onclick="next()">跳过这题</button><div id="fb"></div>`;
+ return `<div><h1 class="q">${q.p}</h1><p class="qzh">${q.pzh}<br>7–9 年级卷约 150 词 · 30 分钟</p></div>
+ <details class="card"><summary>不知道怎么写？看结构提示</summary><ol>${q.plan.map(x=>`<li>${x}</li>`).join('')}</ol></details>
+ <div class="wbar"><span style="display:flex;align-items:center;gap:10px"><span class="timer" id="tm">30:00</span><button class="chip" id="tbtn" onclick="toggleTimer()">开始计时</button></span><span class="wc" id="wc">0 词</span></div>
+ <textarea id="essay" placeholder="在这里写作文。段落之间空一行。草稿会自动保存。" aria-label="作文"></textarea>
+ <button class="primary" onclick="submitWrite()">交卷，看对比</button><button class="secondary" onclick="next()">跳过这题</button><div id="fb" style="display:contents"></div>`;
 }
 let tLeft=1800;
 function initWrite(q){tLeft=1800;const ta=$('#essay');ta.value=S.drafts[q.id]||'';upWC();ta.addEventListener('input',()=>{S.drafts[q.id]=ta.value;save();upWC()})}
@@ -350,10 +429,10 @@ function toggleTimer(){
  const b=$('#tbtn');
  if(timerId){clearInterval(timerId);timerId=null;b.textContent='继续计时';return}
  b.textContent='暂停';
- timerId=setInterval(()=>{tLeft--;const m=Math.floor(Math.max(tLeft,0)/60),s=Math.max(tLeft,0)%60;const el=$('#tm');if(!el){clearInterval(timerId);timerId=null;return}
+ timerId=setInterval(()=>{tLeft--;const t=Math.max(tLeft,0),m=Math.floor(t/60),s=t%60;const el=$('#tm');if(!el){clearInterval(timerId);timerId=null;return}
   el.textContent=`${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
-  if(tLeft===180)el.style.color='var(--bad)';
-  if(tLeft<=0){clearInterval(timerId);timerId=null;el.textContent='时间到';b.textContent='已结束'}},1000);
+  if(tLeft<=180)el.style.color='var(--bad)';
+  if(tLeft<=0){clearInterval(timerId);timerId=null;el.textContent='时间到';b.textContent='已结束';b.disabled=true}},1000);
 }
 const US2UK={color:'colour',colors:'colours',favorite:'favourite',neighbor:'neighbour',neighbors:'neighbours',center:'centre',theater:'theatre',meter:'metre',organize:'organise',organized:'organised',realize:'realise',realized:'realised',apologize:'apologise',traveled:'travelled',traveling:'travelling',canceled:'cancelled',behavior:'behaviour',honor:'honour',humor:'humour',flavor:'flavour',practicing:'practising',mom:'mum'};
 const LINKS=['firstly','secondly','finally','however','for example','for instance','because','although','as a result','in the end','suddenly','then','after that','overall','in my opinion','also','but','so'];
@@ -367,37 +446,36 @@ function submitWrite(){
  const us=Object.keys(US2UK).filter(w=>new RegExp('\\b'+w+'\\b').test(low));
  const sents=t.split(/[.!?]+/).filter(x=>x.trim());const avg=sents.length?Math.round(n/sents.length):0;
  const caps=(t.match(/(^|[.!?]\s+)[a-z]/g)||[]).length;
- const ok=(c)=>c?'✅':'⚠️';
- S.done.write=1;save();
+ const li=(ok,txt)=>`<li><span class="dot ${ok?'ok':'no'}">${ok?'✓':'!'}</span><span>${txt}</span></li>`;
+ S.done.write=1;S.wdone[q.id]=1;save();
  $('#fb').innerHTML=`
- <div class="fb info"><b>🔍 自动检查（只看得出形式，内容要你自己对照范文）</b><ul class="auto">
-  <li>${ok(n>=140)} 字数：${n} 词（7–9 年级约 150 词，${n>=140?'够了':'还差一些，考场上字数明显不够会吃亏'}）</li>
-  <li>${ok(paras>=3)} 段落：${paras} 段${paras>=3?'':'（建议至少分 3 段，段落之间空一行）'}</li>
-  <li>${ok(used.length>=3)} 连接词：${used.length?used.join(', '):'没有找到'}${used.length>=3?'':'（试着用上 Firstly / However / For example / In the end）'}</li>
-  <li>${ok(!us.length)} 拼写：${us.length?'发现美式拼写 '+us.map(w=>w+' → '+US2UK[w]).join('，'):'没有发现常见的美式拼写'}</li>
-  <li>${ok(caps===0)} 句首大写：${caps?'有 '+caps+' 处句号后面没有大写':'没问题'}</li>
-  <li>📏 平均每句 ${avg} 词${avg<8?'（句子偏短，试着用 because / when / although 把两句连起来）':avg>25?'（句子偏长，注意别写成一句到底）':''}</li>
+ <div class="fb info"><div class="h">自动检查</div><p class="en">只看得出形式，内容要自己对照范文。</p><ul class="checks">
+  ${li(n>=140,`字数 ${n} 词${n>=140?'，够了':'，7–9 年级约 150 词，字数明显不够会吃亏'}`)}
+  ${li(paras>=3,`分了 ${paras} 段${paras>=3?'':'，建议至少 3 段，段落之间空一行'}`)}
+  ${li(used.length>=3,`连接词：${used.length?used.join('、'):'没有找到'}${used.length>=3?'':'，试着用上 Firstly / However / For example / In the end'}`)}
+  ${li(!us.length,us.length?'美式拼写：'+us.map(w=>w+' → '+US2UK[w]).join('，'):'没有发现常见的美式拼写')}
+  ${li(caps===0,caps?`有 ${caps} 处句号后面没有大写`:'句首大写没问题')}
+  <li><span class="dot i">i</span><span>平均每句 ${avg} 词${avg<8?'，句子偏短，试着用 because / when / although 把两句连起来':avg>25?'，句子偏长，注意别一句写到底':''}</span></li>
  </ul></div>
- <div class="cmp"><div class="col"><h3>你的作文</h3>${esc(t)}</div><div class="col"><h3>原创范文（约 ${words(q.model)} 词）</h3>${esc(q.model)}</div></div>
- <div class="fb info"><b>✍️ 对照范文，自己打勾（按第 07 章的五条）</b><ul class="chk">
-  ${['内容：有没有直接回应题目，有没有具体细节','结构：开头、中间、结尾清楚，一段只讲一件事','词汇：有没有几个不那么简单的词，没有翻来覆去用 good / nice','语法：时态统一（讲过去的事用过去式），句子有长有短','拼写和标点：英式拼写，句首大写，句号逗号对'].map((x,i)=>`<li><label><input type="checkbox"> ${x}</label></li>`).join('')}
- </ul><p class="sub">一次只改一个问题。改完在原题上重写一遍，草稿会自动保存。</p></div>
- <button class="big" onclick="next()">下一题 →</button>`;
- $('#fb').scrollIntoView({behavior:'smooth'});
+ <div class="cmp"><div class="col"><h3>你的作文</h3>${esc(t)}</div><div class="col"><h3>原创范文 · 约 ${words(q.model)} 词</h3>${esc(q.model)}</div></div>
+ <div class="fb info selfcheck"><div class="h">对照范文，自己打勾</div>
+  ${['内容：有没有直接回应题目，有没有具体细节','结构：开头、中间、结尾清楚，一段只讲一件事','词汇：有没有几个不那么简单的词，没有翻来覆去用 good / nice','语法：时态统一，句子有长有短','拼写和标点：英式拼写，句首大写，句号逗号对'].map(x=>`<label><input type="checkbox">${x}</label>`).join('')}
+  <p class="en">一次只改一个问题。改完在原题上重写一遍，草稿会自动保存。</p></div>
+ <button class="primary" onclick="next()">下一题</button>`;
+ $('.cmp').scrollIntoView({behavior:'smooth',block:'start'});
 }
 
 // ====== 口语 ======
 function speakHTML(q){
- return `<div class="sub">口语全程录音。先听问题，想 5 秒，再按红色按钮回答，尽量说满 30 秒。</div>
- <div class="q">${q.q}</div><div class="qzh">${q.zh}</div>
- <div class="row"><button class="ghost" onclick="say(${JSON.stringify(q.q).replace(/"/g,'&quot;')})">🔊 听问题</button><button class="ghost" onclick="var t=document.getElementById('tip');t.style.display=t.style.display==='none'?'block':'none'">🧭 回答公式</button></div>
- <div id="tip" class="fb info" style="display:none"><b>回答公式</b>${q.tip}<p class="sub">救命句：Sorry, could you say that again, please? ／ That's a good question. Let me think for a moment.</p></div>
- <div class="rec"><button class="recbtn" id="rb" onclick="toggleRec()">●</button><div><div id="rs">点红色按钮开始录音</div><div class="sub" id="rt"></div></div></div>
- <div id="player"></div>
- <button class="ghost" onclick="var m=document.getElementById('model');m.style.display=m.style.display==='none'?'block':'none'">📄 参考回答</button>
- <div id="model" class="fb info" style="display:none"><b>参考回答（原创，示范怎么把回答说长）</b><p>${esc(q.model)}</p><button class="ghost" onclick="say(${JSON.stringify(q.model).replace(/"/g,'&quot;')},0.9)">🔊 听参考回答</button></div>
- <div class="fb info"><b>听自己的录音，打勾</b><ul class="chk">${['说满 30 秒以上','不只回答了一个词，有理由和例子','停顿不太长，卡住时用了过渡句','听得清，关键词发音没问题'].map(x=>`<li><label><input type="checkbox"> ${x}</label></li>`).join('')}</ul></div>
- <button class="big" onclick="S.done.speak=1;save();next()">下一题 →</button>`;
+ const qa=JSON.stringify(q.q).replace(/"/g,'&quot;'),ma=JSON.stringify(q.model).replace(/"/g,'&quot;');
+ return `${qHead(q)}
+ <p class="sub">口语全程录音。先听问题，想 5 秒，再按红色按钮回答，尽量说满 30 秒。</p>
+ <div class="tools"><button class="chip" onclick="say(${qa})">${I.sound}听问题</button><button class="chip" onclick="var t=document.getElementById('tip');t.hidden=!t.hidden">${I.bulb}回答公式</button></div>
+ <div id="tip" class="fb info" hidden><div class="h">回答公式</div><p>${q.tip}</p><p class="en">卡住时：Sorry, could you say that again, please? ／ That's a good question. Let me think for a moment.</p></div>
+ <div class="card"><div class="rec"><button class="recbtn" id="rb" onclick="toggleRec()" aria-label="开始录音">${I.mic}</button><div><div id="rs" style="font-weight:600">点红色按钮开始录音</div><div class="sub" id="rt"></div></div></div><div id="player" style="margin-top:10px"></div></div>
+ <details class="card"><summary>参考回答（原创，示范怎么把回答说长）</summary><p class="passage" style="margin:8px 0">${esc(q.model)}</p><button class="chip" onclick="say(${ma},0.9)">${I.sound}听参考回答</button></details>
+ <div class="fb info selfcheck"><div class="h">听自己的录音，打勾</div>${['说满 30 秒以上','不只回答一个词，有理由和例子','停顿不太长，卡住时用了过渡句','听得清，关键词发音没问题'].map(x=>`<label><input type="checkbox">${x}</label>`).join('')}</div>
+ <button class="primary" onclick="S.done.speak=1;S.sdone['${q.id}']=1;save();next()">下一题</button>`;
 }
 let chunks=[],recStart=0,recTick=null;
 async function toggleRec(){
@@ -408,29 +486,30 @@ async function toggleRec(){
   const stream=await navigator.mediaDevices.getUserMedia({audio:true});
   chunks=[];rec=new MediaRecorder(stream);
   rec.ondataavailable=e=>chunks.push(e.data);
-  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(recTick);rb.classList.remove('on');rb.textContent='●';
+  rec.onstop=()=>{stream.getTracks().forEach(t=>t.stop());clearInterval(recTick);rb.classList.remove('on');rb.innerHTML=I.mic;rb.setAttribute('aria-label','开始录音');
    const sec=Math.round((Date.now()-recStart)/1000);
    const url=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));
-   rs.textContent=sec>=30?`录好了：${sec} 秒 👍`:`录好了：${sec} 秒（试着说满 30 秒）`;$('#rt').textContent='再按一次可以重录';
+   rs.textContent=sec>=30?`录好了：${sec} 秒`:`录好了：${sec} 秒，试着说满 30 秒`;$('#rt').textContent='再按一次可以重录';
    $('#player').innerHTML=`<audio controls src="${url}"></audio>`};
-  rec.start();recStart=Date.now();rb.classList.add('on');rb.textContent='■';rs.textContent='录音中…再按一次停止';
+  rec.start();recStart=Date.now();rb.classList.add('on');rb.innerHTML=I.recstop;rb.setAttribute('aria-label','停止录音');rs.textContent='录音中，再按一次停止';
   recTick=setInterval(()=>{$('#rt').textContent=Math.round((Date.now()-recStart)/1000)+' 秒'},500);
- }catch(e){rs.textContent='没有拿到麦克风权限。请在浏览器地址栏允许使用麦克风，或用手机自带的录音 App 练。'}
+ }catch(e){rs.textContent='没有拿到麦克风权限。请在浏览器里允许使用麦克风，或用手机自带的录音 App 练。'}
 }
 
 // ====== 结束页 ======
 function finish(){
  stopAll();
  const sec=SECTIONS.find(s=>s.id===cur.id);
+ if(cur.id!=='wrong'&&cur.id!=='write'&&cur.id!=='speak'){delete S.last;save()}
  if(cur.id==='write'||cur.id==='speak'){
-  app.innerHTML=`<div class="card" style="text-align:center"><div style="font-size:48px">🎉</div><h2>${sec.name} 练完了</h2><p class="sub">${cur.id==='write'?'写作没有自动打分。挑一篇问题最多的，按打勾清单只改一处，然后重写一遍。':'把今天的录音和一周后的录音放在一起听，最能看出进步。'}</p><button class="big" onclick="home()">回首页</button></div>`;return;
+  app.innerHTML=`<div class="card result" style="margin-top:40px;padding:28px 18px"><span class="mono" style="width:56px;height:56px;font-size:26px;border-radius:16px">${MONO[cur.id]}</span><h2 style="font-size:22px">${ZH[cur.id][0]}练完了</h2><p class="sub">${cur.id==='write'?'写作没有自动打分。挑一篇问题最多的，按打勾清单只改一处，然后重写一遍。':'把今天的录音和一周后的录音放在一起听，最能看出进步。'}</p></div><div class="foot"><button class="primary" onclick="home()">回首页</button></div>`;return;
  }
  const n=cur.list.length,c=cur.correct;
  if(cur.id!=='wrong'){if(S.best[cur.id]==null||c>S.best[cur.id])S.best[cur.id]=c;save()}
  const est=sec&&sec.eng?`<p class="sub">按正确率粗略换算，约相当于单项 <b style="color:var(--acc)">${Math.round(c/n*20)}/20</b>（只供参考，不是官方分数）</p>`:'';
- app.innerHTML=`<div class="card" style="text-align:center"><div class="sub">${cur.id==='wrong'?'错题复习':sec.name}</div><div class="score">${c} / ${n}</div>${est}
- ${cur.wrongs.length?`<div style="text-align:left"><b>这次做错的题</b><ul class="wronglist">${cur.wrongs.map(q=>`<li>${q.t==='spell'?esc(q.s.replace('______',q.a)):q.q.replace(/<[^>]+>/g,'')} → <span style="color:var(--good)">${q.t==='mc'?esc(q.o[q.a]):esc(q.a)}</span></li>`).join('')}</ul><p class="sub">错题已经放进首页的「错题复习」，做对一次就会移出。</p></div>`:'<p>全对！🎯</p>'}
- <button class="big" onclick="start('${cur.id}')">再做一遍</button><button class="big sec2" onclick="home()">回首页</button></div>`;
+ app.innerHTML=`<div class="card result" style="margin-top:24px;padding:24px 18px"><div class="eyebrow">${cur.id==='wrong'?'错题复习':ZH[cur.id][0]+' '+ZH[cur.id][1]}</div><div class="score">${c} / ${n}</div>${est}</div>
+ ${cur.wrongs.length?`<div class="card"><h2 style="font-size:16px;margin-bottom:8px">这次做错的题</h2><ul class="wl">${cur.wrongs.map(q=>`<li>${q.t==='spell'?esc(q.s.replace('______',q.a)):q.q.replace(/<[^>]+>/g,'')}<br><b>答案：${q.t==='mc'?esc(q.o[q.a]):esc(q.a)}</b></li>`).join('')}</ul><p class="sub" style="margin-top:8px">错题已经放进首页的「错题复习」，做对一次就会移出。</p></div>`:'<p class="sub" style="text-align:center">全对，太棒了。</p>'}
+ <div class="foot"><button class="primary" onclick="start('${cur.id}')">再做一遍</button><button class="secondary" onclick="home()">回首页</button></div>`;
 }
 
 home();
