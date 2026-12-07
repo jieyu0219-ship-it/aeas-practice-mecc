@@ -156,6 +156,14 @@ input.gap.no{border-color:var(--bad);background:var(--badbg);color:var(--badink)
 .oseq{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:700;padding:10px 14px}.oseq .small{margin-left:auto;padding:0}
 u.bad{text-decoration-color:var(--bad);text-decoration-thickness:2px;text-underline-offset:4px;color:var(--badink)}
 .topic ol{margin:0;padding-left:20px;font-size:15px;line-height:1.7;font-weight:600}
+
+.daily{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--soft);border:1px solid #EBCFC4;border-radius:16px;padding:12px 14px;color:var(--ink)}
+.daily .n{flex:1;display:flex;flex-direction:column;gap:2px}.daily .n b{font-size:15px}.daily .n span{font-size:12px;color:var(--mute)}
+.daily .go{font-size:13px;font-weight:700;color:#fff;background:var(--acc);border-radius:14px;padding:6px 12px;white-space:nowrap}
+.dnav{display:flex;gap:6px}.dnav .round{width:36px;height:36px;font-size:20px}.dnav .round:disabled{opacity:.35}
+.wcard{display:flex;flex-direction:column;gap:6px}
+.wtop{display:flex;align-items:center;gap:8px}.ww{font-family:var(--serif);font-size:22px}.pos{font-size:12px;color:var(--mute);flex:1}
+.wcard .zh{font-size:15px;font-weight:600;color:var(--acc2)}.wcard .en{font-size:14px;color:var(--ink2)}.wcard .ex{font-size:14px;color:var(--mute);font-style:italic;line-height:1.6}.wcard .ex b{color:var(--ink);font-style:normal}
 </style>
 </head>
 <body>
@@ -500,6 +508,7 @@ function home(){
  </div>
  ${Ls?`<div class="cont"><div style="flex:1"><div class="k">继续上次</div><div class="t">${ZH[Ls.sec][0]} ${ZH[Ls.sec][1]} · 第 ${Ls.i+1} 题</div><div class="tr"><i style="width:${Math.round(Ls.i/Q[Ls.sec].length*100)}%"></i></div></div><button onclick="resume()">继续</button></div>`
   :`<div class="cont"><div style="flex:1"><div class="k">第一次来？</div><div class="t">先做词汇、阅读、听力摸个底</div></div><button onclick="start('vocab')">开始</button></div>`}
+ ${dailyCard()}
  <div class="stats">
   <div class="stat"><b>${practiced}<small>/8</small></b><span>已练科目</span></div>
   <div class="stat"><b>${rate==null?'–':rate}<small>${rate==null?'':'%'}</small></b><span>正确率</span></div>
@@ -517,7 +526,7 @@ function home(){
  </div>
  <div class="card note">
   <b style="color:var(--ink)">怎么用</b><br>
-  先做一遍词汇、阅读、听力，看哪项最弱；写作每周写一篇，和范文对比后重写；口语每天录一个问题。<br><br>
+  每天先记 5 个词，记完做个小测；先做一遍词汇、阅读、听力，看哪项最弱；写作每周写一篇，和范文对比后重写；口语每天录一个问题。<br><br>
   题型按 AEAS 常见的考法设计：词汇是五选三配对和首字母填空，另有拼写改错；阅读有判断、摘要填空、排序、配对；听力有三选一、笔记填空、人物配对；数学全是选择题；非语言是图形九宫格。题目全部由本书作者原创，难度只供参考，不是官方真题。想看官方样题，请买官方练习材料：<a href="https://aeas.com.cn/practice-test-materials" target="_blank" rel="noopener">aeas.com.cn/practice-test-materials</a>。分数估算只供参考，不是官方分数。<br><br>
   听力和拼写用浏览器自带的朗读，Chrome、Safari 都可以；口语录音需要允许使用麦克风。建议固定用一个浏览器打开，并「添加到主屏幕」，以后都从那个图标进来。
  </div>`;
@@ -534,7 +543,7 @@ function start(id,at){
  render();
 }
 function resume(){start(S.last.sec,S.last.i)}
-const tracked=()=>cur.id!=='wrong'&&cur.id!=='write'&&cur.id!=='speak';
+const tracked=()=>cur.id!=='wrong'&&cur.id!=='write'&&cur.id!=='speak'&&cur.id!=='daily';
 
 function header(q){
  const n=cur.list.length,p=Math.round(cur.i/n*100);const sid=secOf(q);
@@ -694,6 +703,7 @@ function checkSpell(){
 }
 
 function mark(q,ok){
+ if(cur.id==='daily'){if(ok)cur.correct++;else cur.wrongs.push(q);return}
  S.stat.n++;if(ok){S.stat.c++;cur.correct++;delete S.wrong[q.id]}else{S.wrong[q.id]=1;cur.wrongs.push(q)}
  save();
 }
@@ -824,6 +834,7 @@ function doImport(){
 // ====== 结束页 ======
 function finish(){
  stopAll();
+ if(cur.id==='daily')return dailyFinish();
  const sec=SECTIONS.find(s=>s.id===cur.id);
  if(tracked()){delete S.last;save()}
  if(cur.id==='write'||cur.id==='speak'){
@@ -835,6 +846,213 @@ function finish(){
  app.innerHTML=`<div class="card result" style="margin-top:24px;padding:24px 18px"><div class="eyebrow">${cur.id==='wrong'?'错题复习':ZH[cur.id][0]+' '+ZH[cur.id][1]}</div><div class="score">${c} / ${n}</div>${est}<p class="sub">配对、填空、排序题要全部做对才算这一题对。</p></div>
  ${cur.wrongs.length?`<div class="card"><h2 style="font-size:16px;margin-bottom:8px">这次做错的题</h2><ul class="wl">${cur.wrongs.map(q=>`<li>${esc(qText(q))}<br><b>答案：${esc(ansText(q))}</b></li>`).join('')}</ul><p class="sub" style="margin-top:8px">错题已经放进首页的「错题复习」，做对一次就会移出。</p></div>`:'<p class="sub" style="text-align:center">全对，太棒了。</p>'}
  <div class="foot"><button class="primary" onclick="start('${cur.id}')">再做一遍</button><button class="secondary" onclick="home()">回首页</button></div>`;
+}
+
+
+// ====== 每日 5 词（词表和例句全部原创）======
+// [单词, 词性, 英文释义, 中文, 例句]
+const WORDS=[
+// 第 1 天 学校生活
+['timetable','n.','a list that shows when each lesson happens','课程表','Check your timetable to see when you have science.'],
+['assembly','n.','a meeting of the whole school, usually in the hall','全校集会','On Monday morning, the whole school sits in the hall for assembly.'],
+['canteen','n.','the place at school where you can buy food','学校食堂；小卖部','I forgot my lunch, so I bought a sandwich at the canteen.'],
+['uniform','n.','special clothes that all students at a school wear','校服','Our school uniform is a blue shirt and grey shorts.'],
+['excursion','n.','a short trip that a class takes to learn something','（学校组织的）短途参观','Year 7 went on an excursion to the museum.'],
+// 第 2 天
+['homework','n.','school work that you do at home','家庭作业','I always finish my homework before dinner.'],
+['librarian','n.','a person who works in a library','图书管理员','The librarian helped me find a book about sharks.'],
+['principal','n.','the person in charge of a school','校长','The principal gave a speech at the start of the year.'],
+['semester','n.','one half of the school year','学期','My marks improved a lot in the second semester.'],
+['locker','n.','a small cupboard with a lock where you keep your things','储物柜','I left my maths book in my locker.'],
+// 第 3 天 学习动词
+['explain','v.','to make something clear so people understand it','解释','Can you explain how you got this answer?'],
+['describe','v.','to say what something or someone is like','描述','Describe the picture in three sentences.'],
+['compare','v.','to look at how two things are the same or different','比较','Compare the two maps and find what has changed.'],
+['predict','v.','to say what you think will happen in the future','预测','Before you read, predict what the story is about.'],
+['observe','v.','to watch something carefully to learn about it','观察','We observed the plants every day for two weeks.'],
+// 第 4 天
+['measure','v.','to find the size, length or amount of something','测量','Use a ruler to measure the line.'],
+['solve','v.','to find the answer to a problem','解决；解答','It took me ten minutes to solve the puzzle.'],
+['improve','v.','to make something better','改进；提高','Reading every day will improve your English.'],
+['revise','v.','to study again what you have learned before a test','复习','I need to revise for my science test on Friday.'],
+['research','v.','to find out facts about something by studying it','研究；查资料','We had to research a famous Australian scientist.'],
+// 第 5 天 科学
+['experiment','n.','a test you do to find out if an idea is true','实验','In our experiment, we tested which paper towel is the strongest.'],
+['result','n.','what happens because of something','结果','The result of the test surprised everyone.'],
+['evidence','n.','facts that show something is true','证据','There is no evidence that the plant needs music to grow.'],
+['temperature','n.','how hot or cold something is','温度','The temperature dropped to five degrees last night.'],
+['liquid','n.','something like water that can flow','液体','Ice melts and turns into a liquid.'],
+// 第 6 天
+['energy','n.','the power that makes things move or work','能量；精力','Solar panels turn sunlight into energy.'],
+['habitat','n.','the natural home of an animal or plant','栖息地','The koala\'s habitat is the eucalyptus forest.'],
+['species','n.','a group of animals or plants of the same kind','物种','Many species of birds live near the river.'],
+['survive','v.','to stay alive in a difficult situation','生存；幸存','Camels can survive for days without water.'],
+['protect','v.','to keep someone or something safe from harm','保护','Sunscreen protects your skin from the sun.'],
+// 第 7 天 地理和环境
+['climate','n.','the usual weather in a place','气候','Darwin has a hot and wet climate.'],
+['environment','n.','the air, water and land around us','环境','Plastic bags are bad for the environment.'],
+['population','n.','the number of people who live in a place','人口','Sydney has the biggest population in Australia.'],
+['pollution','n.','dirty or harmful things in the air, water or land','污染','Car smoke causes air pollution.'],
+['recycle','v.','to use something again or make it into something new','回收利用','We recycle bottles and paper at home.'],
+// 第 8 天
+['coast','n.','the land next to the sea','海岸','Most Australians live near the coast.'],
+['desert','n.','a large dry area with very little rain','沙漠','It hardly ever rains in the desert.'],
+['drought','n.','a long time with no rain','干旱','The farmers lost their crops during the drought.'],
+['flood','n.','a lot of water covering land that is usually dry','洪水','After the storm, there was a flood in the town.'],
+['native','adj.','growing or living naturally in a place','本地的；原生的','The kangaroo is native to Australia.'],
+// 第 9 天 感受和性格
+['nervous','adj.','a little afraid or worried','紧张的','I felt nervous before my first day at the new school.'],
+['proud','adj.','happy because you or someone did something well','自豪的','Mum was proud when I won the race.'],
+['curious','adj.','wanting to know or learn about something','好奇的','The curious cat looked inside the box.'],
+['confident','adj.','sure that you can do something well','自信的','After lots of practice, she felt confident about her speech.'],
+['patient','adj.','able to wait calmly without getting angry','有耐心的','Be patient. The bus will come soon.'],
+// 第 10 天
+['honest','adj.','telling the truth','诚实的','He was honest and told the teacher he broke the window.'],
+['generous','adj.','happy to give things or help others','慷慨的；大方的','My generous friend shared her lunch with me.'],
+['disappointed','adj.','sad because something was not as good as you hoped','失望的','I was disappointed when the trip was cancelled.'],
+['grateful','adj.','feeling thankful','感激的','I am grateful for all your help.'],
+['embarrassed','adj.','feeling silly or shy in front of other people','尴尬的','I was embarrassed when I called my teacher "Mum".'],
+// 第 11 天 固定搭配（首字母填空常考）
+['take part in','phr.','to join an activity with other people','参加','Everyone can take part in the school concert.'],
+['look after','phr.','to take care of someone or something','照顾','I look after my little brother when Mum is busy.'],
+['set out','phr.','to start a trip','出发','We set out early to avoid the traffic.'],
+['run out of','phr.','to have no more of something','用完','We ran out of milk, so I had toast for breakfast.'],
+['look forward to','phr.','to feel happy about something that will happen','期待','I look forward to the holidays.'],
+// 第 12 天
+['give up','phr.','to stop trying','放弃','Don\'t give up. You are almost there.'],
+['find out','phr.','to learn a fact you did not know','查明；发现','I want to find out why the sky is blue.'],
+['turn up','phr.','to arrive, often when not expected','出现；到场','Only five people turned up to the meeting.'],
+['put off','phr.','to move something to a later time','推迟','They put off the game because of the rain.'],
+['get along with','phr.','to be friendly with someone','和……相处融洽','I get along with everyone in my class.'],
+// 第 13 天
+['in charge of','phr.','responsible for something','负责','Ms Lee is in charge of the school garden.'],
+['on time','phr.','not late','准时','Please hand in your work on time.'],
+['by accident','phr.','without meaning to','不小心；偶然','I deleted the file by accident.'],
+['in the end','phr.','after a long time; finally','最后','In the end, we found the lost dog.'],
+['as well as','phr.','and also','以及；还有','She plays the piano as well as the violin.'],
+// 第 14 天 数学和描述数量
+['total','n.','the number you get when you add everything','总数','The total cost was forty dollars.'],
+['estimate','v.','to guess a number that is close to the real one','估算','Estimate how many people are in the photo.'],
+['average','n.','the number you get by adding numbers and dividing by how many there are','平均数','The average of 4, 6 and 8 is 6.'],
+['double','v.','to become two times bigger','翻倍','The price of the tickets doubled this year.'],
+['decrease','v.','to become smaller in number or amount','减少','The number of students who walk to school has decreased.'],
+// 第 15 天 时间和顺序
+['recently','adv.','not long ago','最近','I recently moved to a new house.'],
+['eventually','adv.','after a long time','最终','The rain eventually stopped.'],
+['immediately','adv.','now, without waiting','立刻','Leave the building immediately when you hear the alarm.'],
+['previous','adj.','coming before this one','以前的；上一个','I liked the previous book in the series more.'],
+['schedule','n.','a plan that shows when things will happen','日程安排','The schedule for sports day is on the website.'],
+// 第 16 天 阅读和写作词
+['author','n.','the person who wrote a book or story','作者','The author of this book lives in Melbourne.'],
+['character','n.','a person in a story','人物；角色','The main character is a brave girl called Ruby.'],
+['paragraph','n.','a group of sentences about one idea','段落','Start a new paragraph for each new idea.'],
+['opinion','n.','what you think about something','观点','In my opinion, homework should be shorter.'],
+['persuade','v.','to make someone agree to do or believe something','说服','She persuaded her parents to get a puppy.'],
+// 第 17 天
+['suggest','v.','to give an idea for someone to think about','建议','I suggest we meet at the library.'],
+['mention','v.','to talk about something quickly','提到','The article did not mention the price.'],
+['argue','v.','to give reasons why you think something is right','论证；争论','The writer argues that phones should be banned in class.'],
+['support','v.','to agree with and help an idea or person','支持','Use facts to support your answer.'],
+['conclude','v.','to decide something after thinking about the facts','得出结论','We concluded that plants need light to grow.'],
+// 第 18 天 社区和生活
+['volunteer','n.','a person who works without being paid','志愿者','Volunteers cleaned up the beach on Saturday.'],
+['community','n.','the people who live in one area','社区','Our community built a new playground.'],
+['neighbour','n.','a person who lives next to you','邻居','Our neighbour feeds our cat when we are away.'],
+['appointment','n.','a time you have arranged to meet someone','预约','I have a dentist appointment at four o\'clock.'],
+['permission','n.','when someone says you are allowed to do something','许可','You need permission to leave the classroom.'],
+// 第 19 天
+['equipment','n.','the things you need for an activity','设备；器材','Please put the sports equipment back in the shed.'],
+['rubbish','n.','things you throw away','垃圾','Put your rubbish in the bin.'],
+['entrance','n.','the door or place where you go in','入口','Meet me at the main entrance.'],
+['receipt','n.','a piece of paper that shows you paid for something','收据','Keep the receipt in case you need to return it.'],
+['discount','n.','money taken off the usual price','折扣','Students get a discount at the cinema.'],
+// 第 20 天 澳洲生活常见词
+['beach','n.','the sandy area next to the sea','海滩','We swam between the flags at the beach.'],
+['barbecue','n.','a meal cooked outside over a fire or hot plate','烧烤','Dad cooked sausages at the barbecue.'],
+['sunscreen','n.','cream that protects your skin from the sun','防晒霜','Put on sunscreen before you go outside.'],
+['wildlife','n.','animals and plants that live in nature','野生动植物','We saw a lot of wildlife on our bush walk.'],
+['festival','n.','a special event when people celebrate something','节日；庆典','The town holds a food festival every spring.'],
+// 第 21 天 常错拼写词（英式拼写）
+['colour','n.','red, blue and green are each a colour','颜色','What colour is your new bag?'],
+['favourite','adj.','the one you like the most','最喜欢的','My favourite subject is art.'],
+['centre','n.','the middle of something','中心','There is a fountain in the centre of the park.'],
+['organise','v.','to plan and arrange something','组织；安排','We organised a party for our teacher.'],
+['travelled','v.','went from one place to another (past tense)','旅行过','We travelled to Perth by plane.'],
+// 第 22 天 常错拼写词
+['necessary','adj.','needed','必要的','It is necessary to wear a hat at lunch time.'],
+['separate','adj.','not together','分开的','Keep the paper and the plastic in separate bins.'],
+['believe','v.','to think something is true','相信','I believe you can do it.'],
+['definitely','adv.','certainly; with no doubt','肯定地','I will definitely come to your party.'],
+['tomorrow','adv.','on the day after today','明天（注意一个 m、两个 r）','Don\'t forget your hat tomorrow.'],
+// 第 23 天 常错拼写词
+['Wednesday','n.','the day after Tuesday','星期三','We have sport every Wednesday.'],
+['February','n.','the second month of the year','二月','School starts at the end of January or in February.'],
+['library','n.','a place where you can borrow books','图书馆','I borrowed two books from the library.'],
+['government','n.','the group of people who control a country or state','政府','The government built a new road to the school.'],
+['surprise','n.','something you did not expect','惊喜；意外','The party was a big surprise.'],
+// 第 24 天 写作好用词
+['although','conj.','used to say something is true even though something else is also true','虽然','Although it was raining, we still played outside.'],
+['however','adv.','used to add a different idea','然而','I like summer. However, I hate the flies.'],
+['therefore','adv.','because of that','因此','It was very hot. Therefore, the game was moved inside.'],
+['especially','adv.','more than usual; most of all','尤其','I love animals, especially dogs.'],
+['instead','adv.','in place of something else','代替；反而','We didn\'t go to the beach. Instead, we went to the pool.']
+];
+const DAYS=Math.floor(WORDS.length/5);
+ZH.daily=['每日 5 词','Daily words'];MONO.daily='词';
+
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+function dailyState(){
+ S.daily=S.daily||{cur:0,date:'',done:{}};
+ const D=S.daily,t=today();
+ if(D.date!==t){if(D.done[D.cur]&&D.cur<DAYS-1)D.cur++;D.date=t;save()}
+ return D;
+}
+const dayWords=d=>WORDS.slice(d*5,d*5+5);
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+
+function dailyCard(){
+ const D=dailyState(),n=Object.keys(D.done).length;
+ const doneToday=D.done[D.cur];
+ return `<button class="daily" onclick="dailyHome(${D.cur})"><span class="mono">词</span><span class="n"><b>每日 5 词 · 第 ${D.cur+1} 天</b><span>${doneToday?'今天的已经测过了，明天再来新的 5 个':'今天记 5 个词，记完做个小测'} · 已学 ${n*5} / ${WORDS.length}</span></span><span class="go">${doneToday?'复习':'开始'}</span></button>`;
+}
+
+function dailyHome(d){
+ stopAll();cur=null;
+ const D=dailyState();
+ const ws=dayWords(d);
+ const hl=(ex,w)=>esc(ex).replace(new RegExp('\\b('+w.replace(/ /g,'\\s+')+')','i'),'<b>$1</b>');
+ app.innerHTML=`<div class="top"><button class="round" onclick="home()" aria-label="返回首页">${I.x}</button><div style="flex:1;font-weight:700">每日 5 词 · 第 ${d+1} 天</div>
+ <span class="dnav"><button class="round" ${d>0?'':'disabled'} onclick="dailyHome(${d-1})" aria-label="前一天">‹</button><button class="round" ${d<D.cur?'':'disabled'} onclick="dailyHome(${d+1})" aria-label="后一天">›</button></span></div>
+ <p class="sub">每个词先点喇叭听两遍，读一遍例句，再遮住中文想一想意思。都记好了就点下面的「测一测」。</p>
+ ${ws.map((w,i)=>`<div class="card wcard"><div class="wtop"><b class="ww">${esc(w[0])}</b><span class="pos">${w[1]}</span><button class="chip" onclick="say(${esc(JSON.stringify([[w[0],1],[w[4],1]]))},0.85)" aria-label="朗读">${I.sound}听</button></div>
+ <div class="zh">${esc(w[3])}</div><div class="en">${esc(w[2])}</div><div class="ex">${hl(w[4],w[0])}</div></div>`).join('')}
+ <div class="foot"><button class="primary" onclick="dailyQuiz(${d})">记好了，测一测</button><button class="secondary" onclick="home()">回首页</button></div>`;
+ window.scrollTo(0,0);
+}
+
+function dailyQuiz(d){
+ stopAll();
+ const ws=dayWords(d);
+ const left=shuffle(ws.map((_,i)=>i));
+ const list=[{t:'pair',id:'d'+d+'p',type:'五选三式配对',q:'Match each meaning to the right word.',zh:'把英文意思和单词配起来（和考试的五选三一样，只看英文解释）。',
+  opts:ws.map(w=>w[0]),left:left.map(i=>ws[i][2]),a:left.slice(),ex:'考试里的词汇配对只给英文解释，平时背词就要连英文解释一起记。'}];
+ const singles=shuffle(ws.filter(w=>!/ /.test(w[0])&&new RegExp('\\b'+w[0]+'\\b','i').test(w[4]))).slice(0,2);
+ const phr=ws.filter(w=>/ /.test(w[0])&&new RegExp('\\b'+w[0]+'\\b','i').test(w[4]));
+ (singles.length>=2?singles:shuffle(singles.concat(phr)).slice(0,2)).forEach((w,k)=>{
+  list.push({t:'fl',id:'d'+d+'f'+k,type:'首字母填空',s:w[4].replace(new RegExp('\\b'+w[0]+'\\b','i'),m=>'['+m+']'),zh:w[3],ex:`${w[0]}：${w[3]}。${w[2]}`});
+ });
+ Q.daily=list;
+ cur={id:'daily',day:d,list,i:0,correct:0,answered:{},wrongs:[]};
+ render();
+}
+function dailyFinish(){
+ const n=cur.list.length,c=cur.correct,d=cur.day;
+ const ok=c===n;
+ if(ok){S.daily.done[d]=1;save()}
+ app.innerHTML=`<div class="card result" style="margin-top:24px;padding:24px 18px"><div class="eyebrow">每日 5 词 · 第 ${d+1} 天</div><div class="score">${c} / ${n}</div>
+ <p class="sub">${ok?'全对，今天的 5 个词记住了。明天打开会自动换新的 5 个。':'还没全对。回去再看一遍这 5 个词，再测一次，全对才算今天完成。'}</p></div>
+ <div class="foot">${ok?'':`<button class="primary" onclick="dailyHome(${d})">再看一遍词</button>`}<button class="${ok?'primary':'secondary'}" onclick="home()">回首页</button></div>`;
+ window.scrollTo(0,0);
 }
 
 home();
