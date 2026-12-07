@@ -103,6 +103,10 @@ audio{width:100%}
 .wl li{font-size:13.5px;line-height:1.55;padding:10px 12px;background:var(--bg);border-radius:12px}
 .wl li b{color:var(--good);font-weight:600}
 .foot{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.sync{display:flex;flex-direction:column;gap:10px}
+.sync .row{display:flex;gap:8px}.sync .row .chip{flex:1;justify-content:center;height:44px}
+.code{width:100%;min-height:96px;font-family:ui-monospace,Menlo,monospace;font-size:12px;line-height:1.5;word-break:break-all;padding:10px 12px;border-radius:12px;border:1.5px solid var(--line2);background:var(--bg);color:var(--ink);resize:vertical}
+.msg{font-size:13px;margin:0}.msg.ok{color:var(--good)}.msg.no{color:var(--bad)}
 .small{font-size:12px;border:none;background:none;color:var(--mute);text-decoration:underline;padding:8px 0}
 </style>
 </head>
@@ -313,11 +317,16 @@ function home(){
  ${SECTIONS.map(s=>{const m=secMeta(s.id);return `<button class="subj" onclick="start('${s.id}')"><div class="r"><span class="mono">${MONO[s.id]}</span><span class="n"><b>${ZH[s.id][0]}</b><span>${ZH[s.id][1]}</span></span></div><div class="pb"><div class="tr"><i style="width:${Math.round(m.pct*100)}%"></i></div><span>${m.meta}</span></div></button>`}).join('')}
  </div>
  ${wrongN?`<button class="outline" onclick="start('wrong')">错题复习 · ${wrongN} 道</button>`:''}
+ <div class="card sync" id="sync">
+  <div><b style="font-size:15px">换手机也能接着做</b><p class="sub" style="margin-top:2px">进度只存在这台设备的这个浏览器里。换手机、换浏览器前，先复制进度码，到新设备上粘贴就能恢复。</p></div>
+  <div class="row"><button class="chip" onclick="showExport()">复制进度码</button><button class="chip" onclick="showImport()">粘贴进度码</button></div>
+  <div id="syncbox"></div>
+ </div>
  <div class="card note">
   <b style="color:var(--ink)">怎么用</b><br>
   先做一遍词汇、阅读、听力，看哪项最弱；写作每周写一篇，和范文对比后重写；口语每天录一个问题。<br><br>
   题目全部由本书作者原创，用来练能力，不代表 AEAS 真题的难度和题型。想看真题样式，请买官方练习材料：<a href="https://aeas.com.cn/practice-test-materials" target="_blank" rel="noopener">aeas.com.cn/practice-test-materials</a>。分数估算只供参考，不是官方分数。<br><br>
-  听力和拼写用浏览器自带的朗读，Chrome、Safari 都可以；口语录音需要允许使用麦克风。进度只保存在这台设备上。
+  听力和拼写用浏览器自带的朗读，Chrome、Safari 都可以；口语录音需要允许使用麦克风。建议固定用一个浏览器打开，并「添加到主屏幕」，以后都从那个图标进来。
  </div>`;
  window.scrollTo(0,0);
 }
@@ -494,6 +503,39 @@ async function toggleRec(){
   rec.start();recStart=Date.now();rb.classList.add('on');rb.innerHTML=I.recstop;rb.setAttribute('aria-label','停止录音');rs.textContent='录音中，再按一次停止';
   recTick=setInterval(()=>{$('#rt').textContent=Math.round((Date.now()-recStart)/1000)+' 秒'},500);
  }catch(e){rs.textContent='没有拿到麦克风权限。请在浏览器里允许使用麦克风，或用手机自带的录音 App 练。'}
+}
+
+
+// ====== 进度码 ======
+function encodeState(){const b=new TextEncoder().encode(JSON.stringify(S));let bin='';b.forEach(x=>bin+=String.fromCharCode(x));return 'AEAS1-'+btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')}
+function decodeState(code){
+ code=(code||'').replace(/\s+/g,'');
+ if(!code.startsWith('AEAS1-'))throw new Error('fmt');
+ let b=code.slice(6).replace(/-/g,'+').replace(/_/g,'/');while(b.length%4)b+='=';
+ const bin=atob(b);const bytes=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)bytes[i]=bin.charCodeAt(i);
+ const o=JSON.parse(new TextDecoder().decode(bytes));
+ if(!o||typeof o!=='object'||typeof o.best!=='object')throw new Error('data');
+ return o;
+}
+function showExport(){
+ const code=encodeState();
+ $('#syncbox').innerHTML=`<textarea class="code" id="codeout" readonly aria-label="进度码">${code}</textarea><button class="primary" onclick="copyCode()">复制</button><p class="msg" id="cmsg">把这串字符发给自己（比如微信「文件传输助手」），到新设备上打开这个网站，点「粘贴进度码」。</p>`;
+}
+async function copyCode(){
+ const ta=$('#codeout');let ok=false;
+ try{await navigator.clipboard.writeText(ta.value);ok=true}catch(e){ta.select();try{ok=document.execCommand('copy')}catch(e2){}}
+ const m=$('#cmsg');m.className='msg '+(ok?'ok':'');m.textContent=ok?'已复制。到新设备上打开这个网站，点「粘贴进度码」。':'没能自动复制，请长按上面的字符全选后复制。';
+}
+function showImport(){
+ $('#syncbox').innerHTML=`<textarea class="code" id="codein" placeholder="把以 AEAS1- 开头的进度码粘贴在这里" aria-label="粘贴进度码"></textarea><button class="primary" onclick="doImport()">恢复进度</button><p class="msg" id="imsg">恢复后，这台设备上现有的进度会被替换。</p>`;
+}
+function doImport(){
+ const m=$('#imsg');let o;
+ try{o=decodeState($('#codein').value)}catch(e){m.className='msg no';m.textContent='进度码不对。请确认整串都复制了，开头是 AEAS1-。';return}
+ if(!confirm('用这个进度码替换这台设备上的进度吗？'))return;
+ S=o;S.best=S.best||{};S.wrong=S.wrong||{};S.drafts=S.drafts||{};S.done=S.done||{};S.stat=S.stat||{c:0,n:0};S.wdone=S.wdone||{};S.sdone=S.sdone||{};
+ save();home();
+ const box=$('#syncbox');if(box)box.innerHTML='<p class="msg ok">进度已恢复。</p>';
 }
 
 // ====== 结束页 ======
